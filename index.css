@@ -1,0 +1,556 @@
+/* =========================================
+   VARIABLES DE DISEÑO (PALETA OCRE CAFÉ)
+   ========================================= */
+:root {
+    --bg-cream: #FDF6E7;
+    --bg-cream-dark: #F3E4C8;
+    --wood-dark: #4A2511;
+    --wood-border: #2D1407;
+    --ocre-gold: #D98A2B;
+    --ocre-light: #F4C97A;
+    --festive-red: #B8292F;
+    --whatsapp-green: #25D366;
+    --text-dark: #3B1E0E;
+    --text-light: #FFFDF9;
+    
+    --font-title: 'Oswald', sans-serif;
+    --font-brand: 'Lora', serif;
+    --font-body: 'Fredoka', sans-serif;
+}
+
+/* =========================================
+   RESET Y CONTENEDOR DIMENSIÓN CELULAR
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: #2A160B; /* Fondo oscuro exterior si se abre en PC */
+    color: var(--text-dark);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+}
+
+/* Marco móvil exacto (ancho máximo de smartphone moderno: 430px) */
+.mobile-shell {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background-color: var(--bg-cream);
+    background-image: radial-gradient(#e5d3b3 1px, transparent 1px);
+    background-size: 16px 16px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   NAV-BAR OPTIMIZADO PARA PULGARES
+   ========================================= */
+.navbar {
+    background-color: var(--wood-dark);
+    border-bottom: 3px solid var(--ocre-gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.nav-top {
+    text-align: center;
+    padding: 8px 10px 4px;
+    border-bottom: 1px solid rgba(217, 138, 43, 0.3);
+}
+
+.nav-logo {
+    font-family: var(--font-brand);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ocre-gold);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-logo span {
+    font-family: var(--font-title);
+    font-size: 0.78rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 6px;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 8px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link:active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-nav {
+    background-color: var(--ocre-gold);
+    color: var(--wood-border) !important;
+    font-weight: 700;
+    padding: 6px 12px;
+    border: 1.5px solid var(--text-light);
+}
+
+/* =========================================
+   HERO / EMBLEMA CENTRAL
+   ========================================= */
+.hero {
+    padding: 32px 18px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-cream-dark) 0%, var(--bg-cream) 100%);
+    border-bottom: 3px dashed var(--ocre-gold);
+}
+
+.emblem-circle {
+    width: 225px;
+    height: 225px;
+    margin: 0 auto 18px;
+    background: radial-gradient(circle, #FFFDF9 55%, #F5E2C0 100%);
+    border: 6px solid var(--wood-dark);
+    outline: 3px solid var(--ocre-gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(74, 37, 17, 0.25);
+}
+
+.coffee-steam {
+    color: var(--ocre-gold);
+    font-size: 1.3rem;
+    margin-bottom: -6px;
+}
+
+.brand-title {
+    font-family: var(--font-brand);
+    font-size: 3.2rem;
+    line-height: 1;
+    color: var(--wood-dark);
+    font-weight: 700;
+}
+
+.brand-subtitle {
+    font-family: var(--font-brand);
+    font-style: italic;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--ocre-gold);
+    text-shadow: 1px 1px 0px var(--wood-dark);
+    margin-bottom: 6px;
+}
+
+.brand-tagline {
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--wood-dark);
+    border-top: 1.5px solid var(--wood-dark);
+    padding-top: 3px;
+}
+
+.coffee-beans {
+    margin-top: 5px;
+    color: var(--wood-dark);
+    font-size: 1rem;
+}
+
+.hero-description {
+    font-size: 0.98rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    padding: 0 8px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--wood-dark);
+    color: var(--ocre-light);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 28px;
+    border: 2.5px solid var(--ocre-gold);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   LETREROS DE MADERA RÚSTICA
+   ========================================= */
+.section-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.section-header p {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: #6B4226;
+}
+
+.wood-sign {
+    display: inline-block;
+    background: linear-gradient(180deg, #5C3018 0%, #3E1D0B 100%);
+    color: var(--text-light);
+    padding: 8px 22px;
+    border-radius: 12px;
+    border: 2.5px solid var(--wood-border);
+    box-shadow: 0 4px 0 var(--wood-border), 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.wood-sign h2 {
+    font-family: var(--font-title);
+    font-size: 1.45rem;
+    letter-spacing: 1px;
+    text-shadow: 1.5px 1.5px 0px #1E0D04;
+}
+
+.small-sign {
+    padding: 6px 18px;
+    margin-bottom: 14px;
+}
+
+.small-sign h3 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   SECCIÓN DE BEBIDAS (1 COLUMNA MÓVIL)
+   ========================================= */
+.drinks-section {
+    padding: 36px 16px;
+}
+
+.drinks-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.drink-card {
+    background-color: #FFFDF9;
+    border: 2.5px solid var(--wood-dark);
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 5px 14px rgba(74, 37, 17, 0.12);
+}
+
+.drink-list {
+    list-style: none;
+    text-align: left;
+}
+
+.drink-list li {
+    padding: 9px 4px;
+    border-bottom: 1px dashed #D6BC94;
+    display: flex;
+    flex-direction: column;
+}
+
+.drink-list li:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--wood-dark);
+}
+
+.item-name i {
+    color: var(--festive-red);
+    margin-right: 6px;
+    font-size: 0.9rem;
+}
+
+.item-detail {
+    font-size: 0.85rem;
+    color: #6B4226;
+    margin-left: 20px;
+}
+
+/* =========================================
+   SECCIÓN DE MENÚ DE COMIDA (TARJETAS MÓVILES)
+   ========================================= */
+.food-section {
+    padding: 36px 16px;
+    background-color: var(--bg-cream-dark);
+    border-top: 3px dashed var(--ocre-gold);
+    border-bottom: 3px dashed var(--ocre-gold);
+}
+
+.category-divider {
+    text-align: center;
+    margin: 24px 0 16px;
+}
+
+.category-divider span {
+    background-color: var(--ocre-gold);
+    color: var(--wood-border);
+    padding: 5px 16px;
+    border-radius: 18px;
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    letter-spacing: 0.8px;
+    border: 2px solid var(--wood-dark);
+    display: inline-block;
+}
+
+.food-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.food-card {
+    background-color: #FFFDF9;
+    border: 2.5px solid var(--wood-dark);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(74, 37, 17, 0.12);
+}
+
+/* Encabezado horizontal compacto ideal para pantalla de celular */
+.food-top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px dashed #E0C9A6;
+}
+
+.food-icon-box {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    background: radial-gradient(circle, #FFF8EA 0%, #F3DEC0 100%);
+    border: 2px solid var(--ocre-gold);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: var(--wood-dark);
+}
+
+.food-title-box h4 {
+    font-family: var(--font-title);
+    font-size: 1.25rem;
+    color: var(--wood-dark);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.variants-badge {
+    background-color: var(--ocre-light);
+    color: var(--wood-border);
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    border: 1.5px solid var(--wood-dark);
+    display: inline-block;
+}
+
+.food-desc {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    line-height: 1.45;
+}
+
+/* =========================================
+   SECCIÓN DE CONTACTO Y WHATSAPP TÁCTIL
+   ========================================= */
+.contact-section {
+    padding: 36px 16px;
+}
+
+.contact-box {
+    background-color: #FFFDF9;
+    border: 3px solid var(--wood-dark);
+    border-radius: 18px;
+    padding: 24px 16px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(74, 37, 17, 0.15);
+}
+
+.contact-subtitle {
+    margin: 12px 0 18px;
+    font-size: 0.95rem;
+}
+
+/* Botones grandes apilados para tocar fácil con el pulgar */
+.whatsapp-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.wa-btn {
+    background-color: #241309;
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 40px;
+    border: 2.5px solid var(--ocre-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.wa-btn i {
+    background-color: var(--whatsapp-green);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.wa-btn:active {
+    transform: scale(0.98);
+    background-color: #361D0F;
+}
+
+.contact-info {
+    background-color: var(--bg-cream);
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px dashed var(--wood-dark);
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+}
+
+.contact-info h3 {
+    color: var(--wood-dark);
+    font-size: 1.08rem;
+    margin-bottom: 6px;
+}
+
+.contact-info hr {
+    border: none;
+    border-top: 1px dashed var(--ocre-gold);
+    margin: 12px 0;
+}
+
+.contact-form {
+    background-color: var(--bg-cream);
+    padding: 18px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--wood-dark);
+    text-align: left;
+}
+
+.contact-form h3 {
+    margin-bottom: 12px;
+    color: var(--wood-dark);
+    font-size: 1.15rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+/* Tamaño de fuente 16px en inputs evita el zoom automático en iPhone/Android */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #C8AE86;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    background-color: #FFFDF9;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--ocre-gold);
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+.footer {
+    background-color: var(--wood-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 20px 15px;
+    border-top: 3px solid var(--ocre-gold);
+    font-size: 0.9rem;
+}
+
+.footer strong {
+    color: var(--ocre-gold);
+}
+
+.footer-sub {
+    font-size: 0.8rem;
+    color: #D6BC94;
+    margin-top: 4px;
+}

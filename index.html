@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport estricto para pantallas móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ocre Café • Entre Tazas | Menú Móvil</title>
+    <!-- Tipografías estilo cartel vintage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,700;1,600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS separado -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Contenedor principal con dimensiones de celular (máx 430px) -->
+    <div class="mobile-shell">
+
+        <!-- BARRA DE NAVEGACIÓN COMPACTA PARA CELULAR -->
+        <header class="navbar">
+            <div class="nav-top">
+                <a href="#inicio" class="nav-logo">
+                    <i class="fa-solid fa-mug-hot"></i> Ocre Café <span>• Entre Tazas</span>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                    <li><a href="#bebidas" class="nav-link"><i class="fa-solid fa-mug-saucer"></i> Bebidas</a></li>
+                    <li><a href="#menu" class="nav-link"><i class="fa-solid fa-utensils"></i> Menú</a></li>
+                    <li><a href="#contacto" class="nav-link btn-nav"><i class="fa-brands fa-whatsapp"></i> Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- PORTADA / EMBLEMA CENTRAL -->
+        <section id="inicio" class="hero">
+            <div class="emblem-circle">
+                <div class="coffee-steam">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h1 class="brand-title">Ocre</h1>
+                <h2 class="brand-subtitle">Café</h2>
+                <div class="brand-tagline">
+                    <span>• ENTRE TAZAS •</span>
+                </div>
+                <div class="coffee-beans">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+            </div>
+            <p class="hero-description">
+                El rincón perfecto para disfrutar de un buen café, antojos dulces y snacks recién preparados con el sabor de casa.
+            </p>
+            <a href="#menu" class="btn-primary">Ver Menú Completo</a>
+        </section>
+
+        <!-- SECCIÓN DE BEBIDAS -->
+        <section id="bebidas" class="drinks-section">
+            <div class="section-header">
+                <div class="wood-sign">
+                    <h2>NUESTRAS BEBIDAS</h2>
+                </div>
+                <p>Calientitas o frías para acompañar tu día</p>
+            </div>
+
+            <div class="drinks-stack">
+                <!-- Bebidas Calientes -->
+                <div class="drink-card">
+                    <div class="wood-sign small-sign">
+                        <h3>BEBIDAS CALIENTES</h3>
+                    </div>
+                    <ul class="drink-list">
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Espresso</span>
+                            <span class="item-detail">Carga intensa de café puro recién molido</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Americano</span>
+                            <span class="item-detail">Clásico, aromático y equilibrado</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Capuchino</span>
+                            <span class="item-detail">Espresso con leche vaporizada y espuma cremosa</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Té</span>
+                            <span class="item-detail">Variedad de infusiones herbales y frutales</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Frappes -->
+                <div class="drink-card">
+                    <div class="wood-sign small-sign">
+                        <h3>FRAPPES</h3>
+                    </div>
+                    <ul class="drink-list">
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Capuchino</span>
+                            <span class="item-detail">El clásico café frío batido con crema batida</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Moka</span>
+                            <span class="item-detail">Mezcla irresistible de café y chocolate</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Oreo</span>
+                            <span class="item-detail">Cremoso con trozos de galleta Oreo y jarabe</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Rompope</span>
+                            <span class="item-detail">Toque tradicional dulce y especiado</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Mazapán</span>
+                            <span class="item-detail">Sabor cacahuate tostado con topping especial</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Nutella</span>
+                            <span class="item-detail">Cremoso de avellanas y cacao</span>
+                        </li>
+                        <li>
+                            <span class="item-name"><i class="fa-solid fa-heart"></i> Fresa</span>
+                            <span class="item-detail">Refrescante mezcla frutal con crema batida</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE MENÚ DE COMIDA Y POSTRES -->
+        <section id="menu" class="food-section">
+            <div class="section-header">
+                <div class="wood-sign">
+                    <h2>MENÚ DE ANTOJOS</h2>
+                </div>
+                <p>Preparados al momento con ingredientes frescos</p>
+            </div>
+
+            <!-- Salados -->
+            <h3 class="category-divider"><span><i class="fa-solid fa-utensils"></i> Especialidades Saladas</span></h3>
+            <div class="food-stack">
+                
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-burger"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>HAMBURGUESA</h4>
+                            <span class="variants-badge">Hawaiana • Sencilla</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Jugosa carne a la parrilla con pan artesanal, lechuga fresca, jitomate, queso amarillo derretido y aderezos de la casa.</p>
+                </article>
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-hotdog"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>HOT DOG</h4>
+                            <span class="variants-badge">Clásico • Con Tocino</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Salchicha dorada en pan suave esponjoso, acompañado de cebolla, jitomate, mostaza, cátsup y mayonesa al gusto.</p>
+                </article>
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>PAPAS A LA FRANCESA</h4>
+                            <span class="variants-badge">Individual • Para Compartir</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Crujientes por fuera y suaves por dentro, sazonadas al punto y acompañadas de salsa cátsup, queso o aderezo.</p>
+                </article>
+
+            </div>
+
+            <!-- Dulces -->
+            <h3 class="category-divider"><span><i class="fa-solid fa-cookie-bite"></i> Postres y Dulces</span></h3>
+            <div class="food-stack">
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-stroopwafel"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>CREPAS</h4>
+                            <span class="variants-badge">Dulce y Salada</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Delgada y doradita, rellena con tus ingredientes favoritos, fruta fresca, crema batida y un toque de chocolate.</p>
+                </article>
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>CHURROS</h4>
+                            <span class="variants-badge">Con Chocolate • Con Lechera</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Recién hechos, crujientes y espolvoreados con azúcar y canela, acompañados de dip de chocolate derretido o cajeta.</p>
+                </article>
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>MINI HOTCAKES</h4>
+                            <span class="variants-badge">Orden 12 pzas • Fruta y Crema</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Esponjosa torre de mini hotcakes bañados en miel de maple o chocolate, decorados con crema batida y fresas frescas.</p>
+                </article>
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-border-all"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>WAFLES</h4>
+                            <span class="variants-badge">Clásico • Especial con Fruta</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Dorados y crujientes por fuera, servidos calientitos con fresas frescas, crema batida, chocolate líquido o miel.</p>
+                </article>
+
+                <article class="food-card">
+                    <div class="food-top-row">
+                        <div class="food-icon-box">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <div class="food-title-box">
+                            <h4>MARQUESITAS</h4>
+                            <span class="variants-badge">Tradicional • Combinada</span>
+                        </div>
+                    </div>
+                    <p class="food-desc">Crujiente barquillo enrollado estilo tradicional, relleno de queso de bola, Nutella, cajeta o fruta a tu elección.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contacto" class="contact-section">
+            <div class="contact-box">
+                <div class="wood-sign">
+                    <h2>CONTACTO Y PEDIDOS</h2>
+                </div>
+                <p class="contact-subtitle">
+                    Toca cualquiera de nuestros números para enviarnos un WhatsApp directo:
+                </p>
+
+                <!-- Botones táctiles grandes para WhatsApp -->
+                <div class="whatsapp-buttons">
+                    <a href="https://wa.me/527772116528" target="_blank" rel="noopener" class="wa-btn">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>777 211 6528</span>
+                    </a>
+                    <a href="https://wa.me/527774510342" target="_blank" rel="noopener" class="wa-btn">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>777 451 0342</span>
+                    </a>
+                </div>
+
+                <div class="contact-info">
+                    <h3><i class="fa-solid fa-clock"></i> Horarios de Atención</h3>
+                    <p><strong>Lun - Sáb:</strong> 4:00 PM - 10:30 PM</p>
+                    <p><strong>Domingos:</strong> 5:00 PM - 10:00 PM</p>
+                    <hr>
+                    <h3><i class="fa-solid fa-location-dot"></i> Servicio</h3>
+                    <p>Visítanos en <strong>Ocre Café • Entre Tazas</strong> o pide para recoger.</p>
+                </div>
+
+                <form class="contact-form" action="#" method="POST">
+                    <h3>Escríbenos aquí</h3>
+                    <div class="form-group">
+                        <label for="nombre">Tu Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Ana López" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Tu WhatsApp:</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej. 777 123 4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Tu pedido o duda:</label>
+                        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Quiero pedir unas crepas y un frappe..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            <p>© 2026 <strong>Ocre Café • Entre Tazas</strong></p>
+            <p class="footer-sub">Hecho con aroma a café y sabor casero.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
