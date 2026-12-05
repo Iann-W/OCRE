@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Carnitas Estilo Michoacán | Pedidos y Menú</title>
+    <!-- Tipografías estilo rótulo tradicional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lobster&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos separados -->
+    <link rel="stylesheet" href="carnitas.css">
+</head>
+<body>
+
+    <!-- Marco con dimensiones exactas de celular -->
+    <div class="mobile-shell">
+
+        <!-- NIEVE ANIMADA (EFECTO INVERNAL DEL CARTEL) -->
+        <div class="snow-container" aria-hidden="true">
+            <span class="snowflake">❄</span>
+            <span class="snowflake">❅</span>
+            <span class="snowflake">❆</span>
+            <span class="snowflake">❄</span>
+            <span class="snowflake">❅</span>
+            <span class="snowflake">❆</span>
+            <span class="snowflake">❄</span>
+            <span class="snowflake">❅</span>
+        </div>
+
+        <!-- BARRA DE NAVEGACIÓN -->
+        <header class="navbar">
+            <div class="nav-top">
+                <a href="#inicio" class="nav-logo">
+                    <i class="fa-solid fa-fire-flame-curved"></i> Carnitas <span>Estilo Michoacán</span>
+                </a>
+                <!-- Indicador dinámico de horario -->
+                <span id="live-status" class="status-pill">Cargando...</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                    <li><a href="#menu" class="nav-link"><i class="fa-solid fa-drumstick-bite"></i> Cortes</a></li>
+                    <li><a href="#ubicacion" class="nav-link"><i class="fa-solid fa-location-dot"></i> Lugar</a></li>
+                    <li><a href="#contacto" class="nav-link btn-nav"><i class="fa-brands fa-whatsapp"></i> Pedir</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- PORTADA / RÓTULO PRINCIPAL -->
+        <section id="inicio" class="hero">
+            <!-- Globo azul rey con gorrito navideño -->
+            <div class="schedule-badge">
+                <span class="santa-hat-icon">🎅</span>
+                <span class="badge-top">Ven viernes, sábado y domingo</span>
+                <span class="badge-hours">de 8 a 3</span>
+            </div>
+
+            <!-- Tablón de madera con nieve encima, muérdago y logo.png -->
+            <div class="wood-board">
+                <div class="snow-cap"></div>
+                <span class="holly-left">🌿🍒</span>
+                <span class="holly-right">🍒🌿</span>
+
+                <img src="logo.png" alt="Logo Carnitas Estilo Michoacán" class="board-logo">
+                <h1 class="main-title">Carnitas</h1>
+                <div class="subtitle-pill">Estilo Michoacán</div>
+            </div>
+
+            <!-- Listones promocionales -->
+            <div class="promo-ribbons">
+                <div class="ribbon-red">Por kilo o taco</div>
+                <div class="ribbon-yellow">
+                    <i class="fa-solid fa-wheat-awn"></i> Tortillas a mano <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+            </div>
+
+            <!-- Selector rápido de modalidad para el pedido interactivo -->
+            <div class="mode-switcher">
+                <p class="mode-label">¿Cómo vas a pedir hoy?</p>
+                <div class="mode-buttons">
+                    <button type="button" class="mode-btn active" data-mode="Por Kilo">
+                        <i class="fa-solid fa-scale-balanced"></i> Por Kilo
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="En Taco">
+                        <i class="fa-solid fa-utensils"></i> En Taco
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENÚ DE CORTES CON SELECTOR INTERACTIVO -->
+        <section id="menu" class="menu-section">
+            <div class="section-header">
+                <div class="blue-banner">
+                    <h2>ELIGE TUS CORTES AL CAZO</h2>
+                </div>
+                <p>Toca <strong>+</strong> para armar tu orden al instante y enviarla directo por WhatsApp.</p>
+            </div>
+
+            <div class="cuts-stack">
+
+                <!-- 1. Surtida -->
+                <article class="cut-card" data-item="Surtida">
+                    <div class="cut-top">
+                        <div class="cut-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div class="cut-title-group">
+                            <h3>SURTIDA</h3>
+                            <span class="tag-pill">La Favorita • Mezcla Clásica</span>
+                        </div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" aria-label="Quitar">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus" aria-label="Agregar">+</button>
+                        </div>
+                    </div>
+                    <p class="cut-desc">La combinación jugosa de maciza, cuerito, nana y panza picada al momento. Sabor completo en cada mordida.</p>
+                </article>
+
+                <!-- 2. Maciza -->
+                <article class="cut-card" data-item="Maciza">
+                    <div class="cut-top">
+                        <div class="cut-icon"><i class="fa-solid fa-bacon"></i></div>
+                        <div class="cut-title-group">
+                            <h3>MACIZA</h3>
+                            <span class="tag-pill">Pura Carne • Suave</span>
+                        </div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" aria-label="Quitar">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus" aria-label="Agregar">+</button>
+                        </div>
+                    </div>
+                    <p class="cut-desc">Carne magra seleccionada, tierna por dentro y ligeramente dorada por fuera, sin grasa excesiva.</p>
+                </article>
+
+                <!-- 3. Costilla -->
+                <article class="cut-card" data-item="Costilla">
+                    <div class="cut-top">
+                        <div class="cut-icon"><i class="fa-solid fa-bone"></i></div>
+                        <div class="cut-title-group">
+                            <h3>COSTILLA</h3>
+                            <span class="tag-pill">Jugosa • Con Huesito</span>
+                        </div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" aria-label="Quitar">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus" aria-label="Agregar">+</button>
+                        </div>
+                    </div>
+                    <p class="cut-desc">Trozos de costilla carnuda que se desprenden solos del hueso con el dorado perfecto del cazo.</p>
+                </article>
+
+                <!-- 4. Chamorro -->
+                <article class="cut-card" data-item="Chamorro">
+                    <div class="cut-top">
+                        <div class="cut-icon"><i class="fa-solid fa-drumstick-bite"></i></div>
+                        <div class="cut-title-group">
+                            <h3>CHAMORRO</h3>
+                            <span class="tag-pill">Pieza Completa o Picado</span>
+                        </div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" aria-label="Quitar">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus" aria-label="Agregar">+</button>
+                        </div>
+                    </div>
+                    <p class="cut-desc">Pieza entera ultra suave y jugosa, cocida lentamente hasta deshacerse en el paladar.</p>
+                </article>
+
+                <!-- 5. Buche -->
+                <article class="cut-card" data-item="Buche">
+                    <div class="cut-top">
+                        <div class="cut-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="cut-title-group">
+                            <h3>BUCHE</h3>
+                            <span class="tag-pill">Tradicional • Sabor Intenso</span>
+                        </div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" aria-label="Quitar">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus" aria-label="Agregar">+</button>
+                        </div>
+                    </div>
+                    <p class="cut-desc">Corte clásico muy apreciado por su textura firme y jugosa, ideal con salsa verde y limón.</p>
+                </article>
+
+                <!-- 6. Nana -->
+                <article class="cut-card" data-item="Nana">
+                    <div class="cut-top">
+                        <div class="cut-icon"><i class="fa-solid fa-fire"></i></div>
+                        <div class="cut-title-group">
+                            <h3>NANA</h3>
+                            <span class="tag-pill">Suave • Especialidad</span>
+                        </div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn minus" aria-label="Quitar">−</button>
+                            <span class="qty-val">0</span>
+                            <button type="button" class="qty-btn plus" aria-label="Agregar">+</button>
+                        </div>
+                    </div>
+                    <p class="cut-desc">Corte tradicional sumamente tierno, delicioso solo o mezclado en tortillas recién salidas del comal.</p>
+                </article>
+
+            </div>
+
+            <!-- Incluidos -->
+            <div class="extras-box">
+                <h4><i class="fa-solid fa-circle-check"></i> Cada orden incluye sin costo extra:</h4>
+                <p>Tortillas hechas a mano al momento, salsa roja y verde de la casa, cilantro, cebolla, limones y chiles en vinagre.</p>
+            </div>
+        </section>
+
+        <!-- UBICACIÓN Y HORARIOS -->
+        <section id="ubicacion" class="location-section">
+            <div class="location-card">
+                <div class="pin-header">
+                    <div class="pin-pulse">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h3>¿DÓNDE ESTAMOS?</h3>
+                        <p class="address-text">Camino a Calicanto, Col. San José</p>
+                    </div>
+                </div>
+                <hr class="dashed-line">
+                <div class="hours-box">
+                    <h4><i class="fa-solid fa-clock"></i> Días y Horario de Servicio</h4>
+                    <p class="days-highlight">Viernes, Sábado y Domingo</p>
+                    <p class="time-highlight">De 8:00 AM a 3:00 PM</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO Y RESUMEN AUTOMÁTICO DE WHATSAPP -->
+        <section id="contacto" class="contact-section">
+            <div class="contact-box">
+                <div class="blue-banner">
+                    <h2>ENVÍA TU PEDIDO</h2>
+                </div>
+                <p class="contact-subtitle">
+                    Elige a cuál de nuestros números de WhatsApp deseas mandar tu orden:
+                </p>
+
+                <!-- Resumen dinámico de lo que el usuario seleccionó arriba -->
+                <div id="order-preview" class="order-preview">
+                    <strong><i class="fa-solid fa-receipt"></i> Tu selección (<span id="selected-mode-text">Por Kilo</span>):</strong>
+                    <p id="order-summary-text">Aún no has seleccionado cortes arriba (puedes enviar mensaje directo o elegir tus cortes primero).</p>
+                </div>
+
+                <!-- Botones táctiles con envío automático por WhatsApp -->
+                <div class="whatsapp-buttons">
+                    <button type="button" class="wa-btn" onclick="sendWhatsApp('527772116528')">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>777 211 6528</span>
+                    </button>
+                    <button type="button" class="wa-btn" onclick="sendWhatsApp('527774510342')">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>777 451 0342</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA FLOTANTE INFERIOR (APARECE AL AGREGAR CORTES) -->
+        <div id="floating-cart" class="floating-cart hidden">
+            <div class="cart-info">
+                <span id="cart-count">0 cortes</span>
+                <small id="cart-mode-badge">Modalidad: Por Kilo</small>
+            </div>
+            <a href="#contacto" class="cart-go-btn">
+                Pedir por WhatsApp <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            <p>© 2026 <strong>Carnitas Estilo Michoacán</strong></p>
+            <p class="footer-sub">Camino a Calicanto, Col. San José • Tortillas a mano</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT INTERACTIVO PARA EL EFECTO WOW -->
+    <script>
+        let selectedMode = 'Por Kilo';
+        const cart = {};
+
+        // 1. Verificar horario en tiempo real (Viernes=5, Sábado=6, Domingo=0, de 8:00 a 15:00)
+        function updateLiveStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const statusEl = document.getElementById('live-status');
+            const isOpenDay = (day === 5 || day === 6 || day === 0);
+            const isOpenHour = (hour >= 8 && hour < 15);
+
+            if (isOpenDay && isOpenHour) {
+                statusEl.textContent = '🟢 ¡CAZO PRENDIDO!';
+                statusEl.classList.add('open');
+            } else {
+                statusEl.textContent = '🔵 Vie-Dom 8am a 3pm';
+                statusEl.classList.remove('open');
+            }
+        }
+        updateLiveStatus();
+
+        // 2. Cambio entre "Por Kilo" y "En Taco"
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedMode = btn.dataset.mode;
+                document.getElementById('selected-mode-text').textContent = selectedMode;
+                document.getElementById('cart-mode-badge').textContent = `Modalidad: ${selectedMode}`;
+                updateOrderUI();
+            });
+        });
+
+        // 3. Botones + y - en cada tarjeta de corte
+        document.querySelectorAll('.cut-card').forEach(card => {
+            const item = card.dataset.item;
+            const minusBtn = card.querySelector('.minus');
+            const plusBtn = card.querySelector('.plus');
+            const valSpan = card.querySelector('.qty-val');
+
+            plusBtn.addEventListener('click', () => {
+                cart[item] = (cart[item] || 0) + 1;
+                valSpan.textContent = cart[item];
+                card.classList.add('selected-card');
+                updateOrderUI();
+            });
+
+            minusBtn.addEventListener('click', () => {
+                if (cart[item] && cart[item] > 0) {
+                    cart[item] -= 1;
+                    valSpan.textContent = cart[item];
+                    if (cart[item] === 0) {
+                        delete cart[item];
+                        card.classList.remove('selected-card');
+                    }
+                    updateOrderUI();
+                }
+            });
+        });
+
+        // 4. Actualizar resumen y barra flotante
+        function updateOrderUI() {
+            const entries = Object.entries(cart);
+            const totalItems = entries.reduce((acc, [, qty]) => acc + qty, 0);
+            const floatingBar = document.getElementById('floating-cart');
+            const summaryText = document.getElementById('order-summary-text');
+
+            if (totalItems > 0) {
+                floatingBar.classList.remove('hidden');
+                document.getElementById('cart-count').textContent = `${totalItems} ${totalItems === 1 ? 'porción' : 'porciones'} elegidas`;
+                const unit = selectedMode === 'Por Kilo' ? 'kg/orden' : 'taco(s)';
+                summaryText.textContent = entries.map(([name, qty]) => `• ${qty} ${unit} de ${name}`).join(' | ');
+            } else {
+                floatingBar.classList.add('hidden');
+                summaryText.textContent = 'Aún no has seleccionado cortes arriba (puedes enviar mensaje directo o elegir tus cortes primero).';
+            }
+        }
+
+        // 5. Generar mensaje automático y abrir WhatsApp
+        function sendWhatsApp(phone) {
+            const entries = Object.entries(cart);
+            let message = `¡Hola! Me gustaría hacer un pedido de *Carnitas Estilo Michoacán* (${selectedMode}):\n\n`;
+
+            if (entries.length > 0) {
+                const unit = selectedMode === 'Por Kilo' ? 'kg / orden' : 'taco(s)';
+                entries.forEach(([name, qty]) => {
+                    message += `✅ *${qty} ${unit}* de *${name}*\n`;
+                });
+                message += `\n¿Me confirman tiempo de entrega/recolección? ¡Gracias!`;
+            } else {
+                message = `¡Hola! Me gustaría pedir información y hacer un pedido de *Carnitas Estilo Michoacán* (${selectedMode}).`;
+            }
+
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>

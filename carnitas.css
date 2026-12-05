@@ -1,0 +1,768 @@
+/* =========================================
+   VARIABLES DE COLOR (CARTEL INVERNAL MICHOACÁN)
+   ========================================= */
+:root {
+    --bg-snow: #F4FAFF;
+    --bg-ice: #E1F1FD;
+    --royal-blue: #0D47A1;
+    --royal-blue-light: #1976D2;
+    --chili-red: #D32F2F;
+    --chili-dark: #8E0000;
+    --tortilla-yellow: #FFD600;
+    --wood-tan: #D4842A;
+    --wood-dark: #6D380E;
+    --whatsapp-green: #25D366;
+    --text-dark: #1E1B18;
+    --text-light: #FFFFFF;
+
+    --font-script: 'Lobster', cursive;
+    --font-title: 'Oswald', sans-serif;
+    --font-body: 'Fredoka', sans-serif;
+}
+
+/* =========================================
+   RESET Y MARCO DE CELULAR (MÁX 430PX)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: #0B1D36;
+    color: var(--text-dark);
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+}
+
+.mobile-shell {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background-color: var(--bg-snow);
+    background-image: radial-gradient(#BBDEFB 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.75);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 65px;
+}
+
+/* =========================================
+   EFECTO WOW: NIEVE INVERNAL ANIMADA
+   ========================================= */
+.snow-container {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 900;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10%;
+    color: #42A5F5;
+    opacity: 0.45;
+    font-size: 1.1rem;
+    animation: snowfall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 8%; animation-duration: 9s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 22%; animation-duration: 12s; animation-delay: 2s; font-size: 0.85rem; }
+.snowflake:nth-child(3) { left: 38%; animation-duration: 10s; animation-delay: 4s; }
+.snowflake:nth-child(4) { left: 54%; animation-duration: 14s; animation-delay: 1s; font-size: 1.3rem; }
+.snowflake:nth-child(5) { left: 68%; animation-duration: 11s; animation-delay: 3s; }
+.snowflake:nth-child(6) { left: 82%; animation-duration: 9.5s; animation-delay: 5s; font-size: 0.9rem; }
+.snowflake:nth-child(7) { left: 92%; animation-duration: 13s; animation-delay: 1.5s; }
+.snowflake:nth-child(8) { left: 15%; animation-duration: 15s; animation-delay: 6s; }
+
+@keyframes snowfall {
+    0% { transform: translateY(-20px) rotate(0deg); }
+    100% { transform: translateY(105vh) rotate(360deg); }
+}
+
+/* =========================================
+   NAV-BAR MÓVIL + INDICADOR EN VIVO
+   ========================================= */
+.navbar {
+    background-color: var(--royal-blue);
+    border-bottom: 3px solid var(--tortilla-yellow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+.nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-logo {
+    font-family: var(--font-script);
+    font-size: 1.3rem;
+    color: var(--tortilla-yellow);
+    text-decoration: none;
+    text-shadow: 1.5px 1.5px 0px var(--chili-dark);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-logo span {
+    font-family: var(--font-title);
+    font-size: 0.72rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+.status-pill {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: var(--text-light);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.status-pill.open {
+    background-color: #1B5E20;
+    border-color: #69F0AE;
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(105, 240, 174, 0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(105, 240, 174, 0); }
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 7px 5px;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 6px 8px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-nav {
+    background-color: var(--chili-red);
+    color: var(--text-light) !important;
+    font-weight: 700;
+    padding: 6px 12px;
+    border: 1.5px solid var(--tortilla-yellow);
+}
+
+/* =========================================
+   HERO / RÓTULO DE MADERA CON LOGO Y NIEVE
+   ========================================= */
+.hero {
+    padding: 26px 16px 28px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-ice) 0%, var(--bg-snow) 100%);
+    border-bottom: 3px dashed var(--royal-blue-light);
+}
+
+.schedule-badge {
+    background: linear-gradient(180deg, var(--royal-blue-light) 0%, var(--royal-blue) 100%);
+    color: var(--text-light);
+    display: inline-flex;
+    flex-direction: column;
+    padding: 8px 24px;
+    border-radius: 25px;
+    border: 3px solid var(--text-light);
+    box-shadow: 0 6px 14px rgba(13, 71, 161, 0.35);
+    margin-bottom: 22px;
+    transform: rotate(-1.5deg);
+    position: relative;
+}
+
+.santa-hat-icon {
+    position: absolute;
+    top: -16px;
+    right: -10px;
+    font-size: 1.6rem;
+    transform: rotate(18deg);
+}
+
+.badge-top {
+    font-family: var(--font-script);
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.badge-hours {
+    font-family: var(--font-title);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--tortilla-yellow);
+    line-height: 1.1;
+    text-shadow: 2px 2px 0px #06214D;
+}
+
+/* Tablón café con nieve superior y muérdago */
+.wood-board {
+    background: linear-gradient(180deg, #E59A3C 0%, var(--wood-tan) 50%, #B86B19 100%);
+    border: 4px solid var(--wood-dark);
+    border-radius: 20px;
+    padding: 18px 12px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 7px 0 var(--wood-dark), 0 12px 22px rgba(0, 0, 0, 0.25);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Capa de nieve blanca encima del letrero como en el cartel */
+.snow-cap {
+    position: absolute;
+    top: -7px;
+    left: 12px;
+    right: 12px;
+    height: 14px;
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    border: 2px solid #BBDEFB;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.holly-left, .holly-right {
+    position: absolute;
+    top: 45%;
+    font-size: 1.35rem;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+}
+
+.holly-left { left: -10px; transform: rotate(-20deg); }
+.holly-right { right: -10px; transform: rotate(20deg); }
+
+/* Tu logo.png dentro del letrero café */
+.board-logo {
+    width: 112px;
+    height: auto;
+    max-height: 112px;
+    object-fit: contain;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
+.main-title {
+    font-family: var(--font-script);
+    font-size: 3.7rem;
+    line-height: 1;
+    color: var(--chili-red);
+    -webkit-text-stroke: 2px var(--text-light);
+    paint-order: stroke fill;
+    text-shadow: 3px 4px 0px var(--chili-dark);
+    margin-bottom: 6px;
+}
+
+.subtitle-pill {
+    background-color: var(--wood-dark);
+    color: var(--text-light);
+    font-family: var(--font-script);
+    font-size: 1.35rem;
+    display: inline-block;
+    padding: 4px 20px;
+    border-radius: 20px;
+    border: 2px solid var(--tortilla-yellow);
+}
+
+.promo-ribbons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.ribbon-red {
+    background-color: var(--chili-red);
+    color: var(--text-light);
+    font-family: var(--font-script);
+    font-size: 1.65rem;
+    padding: 4px 28px;
+    border-radius: 10px;
+    border: 2.5px solid var(--text-light);
+    box-shadow: 0 4px 8px rgba(142, 0, 0, 0.3);
+    width: 92%;
+}
+
+.ribbon-yellow {
+    background-color: var(--tortilla-yellow);
+    color: var(--wood-dark);
+    font-family: var(--font-script);
+    font-size: 1.3rem;
+    padding: 4px 22px;
+    border-radius: 10px;
+    border: 2px solid var(--wood-dark);
+    width: 82%;
+}
+
+/* Selector interactivo Kilo vs Taco */
+.mode-switcher {
+    background-color: var(--text-light);
+    border: 2.5px solid var(--royal-blue);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.12);
+}
+
+.mode-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--royal-blue);
+    margin-bottom: 8px;
+}
+
+.mode-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mode-btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid #90CAF9;
+    background-color: var(--bg-snow);
+    color: var(--text-dark);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+    background-color: var(--chili-red);
+    color: var(--text-light);
+    border-color: var(--tortilla-yellow);
+    box-shadow: 0 3px 8px rgba(211, 47, 47, 0.35);
+}
+
+/* =========================================
+   MENÚ INTERACTIVO DE CORTES
+   ========================================= */
+.menu-section {
+    padding: 32px 16px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-header p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #37474F;
+}
+
+.blue-banner {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--royal-blue-light) 0%, var(--royal-blue) 100%);
+    color: var(--text-light);
+    padding: 8px 22px;
+    border-radius: 14px;
+    border: 2.5px solid var(--tortilla-yellow);
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.25);
+}
+
+.blue-banner h2 {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+}
+
+.cuts-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cut-card {
+    background-color: var(--text-light);
+    border: 2.5px solid var(--wood-tan);
+    border-left: 7px solid var(--chili-red);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cut-card.selected-card {
+    border-color: var(--royal-blue);
+    border-left-color: var(--whatsapp-green);
+    background-color: #F8FDFF;
+}
+
+.cut-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed #E0E0E0;
+}
+
+.cut-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background-color: #FFF3E0;
+    border: 2px solid var(--wood-tan);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: var(--chili-red);
+}
+
+.cut-title-group {
+    flex-grow: 1;
+}
+
+.cut-title-group h3 {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--wood-dark);
+    letter-spacing: 0.5px;
+}
+
+.tag-pill {
+    background-color: var(--tortilla-yellow);
+    color: var(--wood-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* Controles táctiles + y - */
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bg-ice);
+    padding: 4px;
+    border-radius: 20px;
+    border: 1.5px solid #90CAF9;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--royal-blue);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn.plus {
+    background-color: var(--chili-red);
+}
+
+.qty-btn:active {
+    transform: scale(0.9);
+}
+
+.qty-val {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.cut-desc {
+    font-size: 0.88rem;
+    color: #333333;
+    line-height: 1.45;
+}
+
+.extras-box {
+    margin-top: 20px;
+    background-color: #FFF8E1;
+    border: 2px dashed var(--wood-tan);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+}
+
+.extras-box h4 {
+    color: var(--chili-red);
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.extras-box p {
+    font-size: 0.86rem;
+    color: var(--wood-dark);
+}
+
+/* =========================================
+   UBICACIÓN Y HORARIOS
+   ========================================= */
+.location-section {
+    padding: 6px 16px 30px;
+}
+
+.location-card {
+    background-color: var(--text-light);
+    border: 3px solid var(--royal-blue);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 6px 15px rgba(13, 71, 161, 0.15);
+}
+
+.pin-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pin-pulse {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #FFEBEE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--chili-red);
+    flex-shrink: 0;
+}
+
+.pin-header h3 {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    color: var(--royal-blue);
+}
+
+.address-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.dashed-line {
+    border: none;
+    border-top: 2px dashed #BBDEFB;
+    margin: 14px 0;
+}
+
+.hours-box {
+    text-align: center;
+    background-color: var(--bg-ice);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.hours-box h4 {
+    color: var(--royal-blue);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+}
+
+.days-highlight {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.time-highlight {
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    color: var(--chili-red);
+}
+
+/* =========================================
+   CONTACTO Y ENVÍO AUTOMÁTICO WHATSAPP
+   ========================================= */
+.contact-section {
+    padding: 6px 16px 32px;
+}
+
+.contact-box {
+    background-color: var(--text-light);
+    border: 3px solid var(--royal-blue);
+    border-radius: 18px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.contact-subtitle {
+    margin: 12px 0 16px;
+    font-size: 0.92rem;
+}
+
+.order-preview {
+    background-color: #FFFDE7;
+    border: 2px dashed var(--wood-tan);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 18px;
+    text-align: left;
+    font-size: 0.88rem;
+}
+
+.order-preview strong {
+    color: var(--wood-dark);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.whatsapp-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.wa-btn {
+    background: linear-gradient(180deg, var(--royal-blue-light) 0%, var(--royal-blue) 100%);
+    color: var(--text-light);
+    padding: 12px 18px;
+    border-radius: 40px;
+    border: 2.5px solid var(--tortilla-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.3);
+    cursor: pointer;
+    width: 100%;
+}
+
+.wa-btn i {
+    background-color: var(--whatsapp-green);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    border: 2px solid white;
+}
+
+.wa-btn:active {
+    transform: scale(0.97);
+}
+
+/* =========================================
+   BARRA FLOTANTE INFERIOR DE PEDIDO
+   ========================================= */
+.floating-cart {
+    position: fixed;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    max-width: 406px;
+    background-color: #1B5E20;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 2px solid var(--tortilla-yellow);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1100;
+    margin-left: 12px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.floating-cart.hidden {
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cart-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-info span {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.cart-info small {
+    font-size: 0.75rem;
+    color: #B9F6CA;
+}
+
+.cart-go-btn {
+    background-color: var(--whatsapp-green);
+    color: #06210E;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1.5px solid white;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+.footer {
+    background-color: var(--royal-blue);
+    color: var(--text-light);
+    text-align: center;
+    padding: 18px 15px;
+    border-top: 3px solid var(--tortilla-yellow);
+    font-size: 0.9rem;
+}
+
+.footer strong {
+    color: var(--tortilla-yellow);
+}
+
+.footer-sub {
+    font-size: 0.8rem;
+    color: #BBDEFB;
+    margin-top: 4px;
+}
