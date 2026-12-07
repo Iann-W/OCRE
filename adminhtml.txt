@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin y Barra | Ocre Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-cream: #FDF6E7;
+            --wood-dark: #4A2511;
+            --ocre-gold: #D98A2B;
+            --festive-red: #B8292F;
+            --festive-green: #1E5631;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; }
+        body { background: #2A160B; color: #3B1E0E; }
+        .container { max-width: 980px; margin: 0 auto; min-height: 100vh; background: var(--bg-cream); padding-bottom: 50px; }
+        header { background: var(--wood-dark); color: #FFFDF9; padding: 14px 18px; border-bottom: 4px solid var(--ocre-gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        header h1 { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: var(--ocre-gold); }
+        .btn-sound { background: var(--festive-red); color: white; border: 2px solid #F4C97A; padding: 8px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+        .btn-sound.active { background: var(--festive-green); }
+
+        .tabs { display: flex; background: #3E1D0B; }
+        .tab-btn { flex: 1; padding: 12px 8px; background: none; border: none; color: #D6BC94; font-family: 'Oswald', sans-serif; font-size: 1rem; cursor: pointer; border-bottom: 3px solid transparent; }
+        .tab-btn.active { color: #FFFDF9; border-bottom-color: var(--ocre-gold); background: rgba(255,255,255,0.08); }
+
+        .section { padding: 18px; }
+        .hidden { display: none; }
+
+        /* Control de Mesas */
+        .mesas-bar { background: #FFFDF9; border: 2.5px solid var(--wood-dark); border-radius: 14px; padding: 14px; margin-bottom: 20px; }
+        .mesas-bar h3 { font-family: 'Oswald', sans-serif; margin-bottom: 10px; font-size: 1.1rem; }
+        .mesas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; }
+        .mesa-card { border: 2px solid var(--wood-dark); border-radius: 10px; padding: 10px; text-align: center; background: #FDF6E7; }
+        .mesa-card button { margin-top: 6px; width: 100%; padding: 6px; border: none; border-radius: 6px; font-weight: 700; color: white; cursor: pointer; }
+        .mesa-open { background: var(--festive-green); }
+        .mesa-closed { background: var(--festive-red); }
+
+        /* Tarjetas de pedidos */
+        .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+        .order-card { background: #FFFDF9; border: 3px solid var(--wood-dark); border-radius: 14px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .order-card.pendiente { border-color: var(--festive-red); }
+        .order-card.preparando { border-color: var(--ocre-gold); }
+        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #D6BC94; padding-bottom: 8px; margin-bottom: 10px; }
+        .mesa-tag { background: var(--festive-red); color: white; font-family: 'Oswald', sans-serif; padding: 3px 10px; border-radius: 8px; font-size: 1rem; }
+        .casa-tag { background: #1A5276; color: white; font-family: 'Oswald', sans-serif; padding: 3px 10px; border-radius: 8px; font-size: 1rem; }
+        .order-item { padding: 6px 0; border-bottom: 1px solid #F3E4C8; }
+        .order-ing { font-size: 0.85rem; color: #6B4226; margin-left: 12px; }
+        .order-note { font-size: 0.82rem; color: var(--festive-red); font-weight: 700; margin-left: 12px; }
+        .order-footer { margin-top: 12px; display: flex; gap: 8px; }
+        .btn-status { flex: 1; padding: 9px; border: none; border-radius: 8px; font-weight: 700; color: white; cursor: pointer; }
+        .btn-prep { background: var(--ocre-gold); color: #2D1407; }
+        .btn-done { background: var(--festive-green); }
+
+        /* Editor de precios */
+        .cat-title { font-family: 'Oswald', sans-serif; background: var(--wood-dark); color: var(--ocre-gold); padding: 8px 14px; border-radius: 8px; margin: 18px 0 10px; }
+        .prod-row { background: #FFFDF9; border: 2px solid var(--wood-dark); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .prod-row input[type="number"] { width: 80px; padding: 6px; border: 2px solid var(--ocre-gold); border-radius: 6px; font-weight: 700; font-size: 1rem; }
+        .switch-btn { padding: 7px 12px; border-radius: 8px; border: none; font-weight: 700; color: white; cursor: pointer; min-width: 95px; }
+        .on { background: var(--festive-green); }
+        .off { background: #7F8C8D; }
+
+        /* Historial y Corte Fin de Semana */
+        .filter-box { background: #FFFDF9; border: 2.5px solid var(--wood-dark); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 10px; }
+        .filter-row label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+        .filter-row input[type="date"] { padding: 8px; border: 2px solid var(--ocre-gold); border-radius: 8px; font-size: 0.95rem; }
+        .btn-action { padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; color: white; }
+        .stats-bar { background: var(--wood-dark); color: white; padding: 16px; border-radius: 12px; display: flex; justify-content: space-around; margin-bottom: 18px; text-align: center; }
+        .stats-bar h3 { font-size: 0.85rem; color: #F4C97A; }
+        .stats-bar p { font-family: 'Oswald', sans-serif; font-size: 1.9rem; }
+
+        table { width: 100%; border-collapse: collapse; background: #FFFDF9; border: 2px solid var(--wood-dark); font-size: 0.9rem; }
+        th { background: var(--wood-dark); color: white; padding: 10px; text-align: left; font-family: 'Oswald', sans-serif; }
+        td { padding: 9px 10px; border-bottom: 1px solid #E5D3B3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i class="fa-solid fa-mug-hot"></i> OCRE CAFÉ • PANEL ADMIN</h1>
+        <button id="btnSound" class="btn-sound" onclick="activarSonido()">
+            <i class="fa-solid fa-volume-xmark"></i> Activar Timbre
+        </button>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="cambiarTab('pedidos', this)">PEDIDOS Y MESAS</button>
+        <button class="tab-btn" onclick="cambiarTab('precios', this)">PRECIOS Y MENÚ</button>
+        <button class="tab-btn" onclick="cambiarTab('ventas', this)">FIN DE SEMANA</button>
+    </div>
+
+    <!-- PESTAÑA 1: PEDIDOS EN VIVO Y CONTROL DE MESAS -->
+    <div id="tab-pedidos" class="section">
+        <div class="mesas-bar">
+            <h3><i class="fa-solid fa-lock"></i> CONTROL DE MESAS NFC (Cierra la mesa cuando el cliente se vaya)</h3>
+            <div class="mesas-grid" id="mesasGrid"></div>
+        </div>
+
+        <h3 style="font-family:'Oswald', sans-serif; margin-bottom:12px;">ÓRDENES EN CURSO</h3>
+        <div id="ordersGrid" class="orders-grid">
+            <p>Cargando pedidos...</p>
+        </div>
+    </div>
+
+    <!-- PESTAÑA 2: CAMBIAR PRECIOS Y HABILITAR/DESHABILITAR -->
+    <div id="tab-precios" class="section hidden">
+        <div style="background:#FFFDF9; border:2px dashed var(--ocre-gold); padding:14px; border-radius:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+                <strong>¿Primera vez abriendo el panel?</strong>
+                <p style="font-size:0.85rem;">Presiona este botón una sola vez para sincronizar todos los productos.</p>
+            </div>
+            <button onclick="sincronizarProductosBase()" class="btn-action" style="background:var(--ocre-gold); color:#2D1407;">
+                <i class="fa-solid fa-rotate"></i> Cargar / Sincronizar Productos
+            </button>
+        </div>
+        <div id="adminProductsList"></div>
+    </div>
+
+    <!-- PESTAÑA 3: HISTORIAL DE VENTAS POR FIN DE SEMANA -->
+    <div id="tab-ventas" class="section hidden">
+        <div class="filter-box">
+            <h3 style="font-family:'Oswald', sans-serif;">CORTE DE VENTAS POR FIN DE SEMANA</h3>
+            <div class="filter-row">
+                <div>
+                    <label for="fechaInicio">De qué día:</label>
+                    <input type="date" id="fechaInicio">
+                </div>
+                <div>
+                    <label for="fechaFin">A qué día:</label>
+                    <input type="date" id="fechaFin">
+                </div>
+                <button class="btn-action" style="background:var(--wood-dark);" onclick="filtrarVentas()">
+                    <i class="fa-solid fa-magnifying-glass"></i> Ver Ventas
+                </button>
+                <button class="btn-action" style="background:var(--festive-red);" onclick="reiniciarCorteFinDeSemana()">
+                    <i class="fa-solid fa-box-archive"></i> Reiniciar / Archivar Fin de Semana
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div>
+                <h3>TOTAL VENDIDO EN RANGO</h3>
+                <p id="totalVentasRango">$0</p>
+            </div>
+            <div>
+                <h3>PEDIDOS EN RANGO</h3>
+                <p id="totalPedidosRango">0</p>
+            </div>
+        </div>
+
+        <div style="overflow-x:auto; margin-bottom:24px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha / Hora</th>
+                        <th>Mesa / Tipo</th>
+                        <th>Cliente</th>
+                        <th>Detalle del Pedido</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVentasBody"></tbody>
+            </table>
+        </div>
+
+        <h3 style="font-family:'Oswald', sans-serif; margin-bottom:10px;">HISTORIAL DE CORTES ARCHIVADOS</h3>
+        <div id="cortesArchivadosList"></div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, doc, updateDoc, setDoc, addDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB3Ln0rqNxMECfoiLNxOzPGqN7NxcZKLIQ",
+        authDomain: "ocre-cafe.firebaseapp.com",
+        projectId: "ocre-cafe",
+        storageBucket: "ocre-cafe.firebasestorage.app",
+        messagingSenderId: "126999537297",
+        appId: "1:126999537297:web:7378cf2d58fb2b56fd0130"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ==========================================
+    // TIMBRE SONORO Y PESTAÑAS
+    // ==========================================
+    let sonidoActivo = false;
+    let cargaInicial = true;
+
+    function tocarCampana() {
+        if (!sonidoActivo) return;
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.4, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+    }
+
+    window.activarSonido = () => {
+        sonidoActivo = true;
+        tocarCampana();
+        const btn = document.getElementById("btnSound");
+        btn.classList.add("active");
+        btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> Timbre Activo`;
+    };
+
+    window.cambiarTab = (tab, el) => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        el.classList.add("active");
+        document.getElementById("tab-pedidos").classList.toggle("hidden", tab !== "pedidos");
+        document.getElementById("tab-precios").classList.toggle("hidden", tab !== "precios");
+        document.getElementById("tab-ventas").classList.toggle("hidden", tab !== "ventas");
+        if (tab === "ventas") filtrarVentas();
+    };
+
+    // ==========================================
+    // 1. CONTROL DE MESAS NFC (ABRIR / CERRAR)
+    // ==========================================
+    const TOTAL_MESAS = 6;
+    let mesasEstado = {};
+
+    onSnapshot(collection(db, "mesas"), (snap) => {
+        snap.docs.forEach(d => { mesasEstado[d.id] = d.data().abierta !== false; });
+        renderMesasControl();
+    });
+
+    function renderMesasControl() {
+        const grid = document.getElementById("mesasGrid");
+        grid.innerHTML = "";
+        for (let i = 1; i <= TOTAL_MESAS; i++) {
+            const id = `mesa_${i}`;
+            const abierta = mesasEstado[id] !== false;
+            const div = document.createElement("div");
+            div.className = "mesa-card";
+            div.innerHTML = `
+                <strong>MESA ${i}</strong>
+                <div style="font-size:0.8rem; color:${abierta ? '#1E5631' : '#B8292F'}; font-weight:700;">
+                    ${abierta ? '● Activa' : '● Cerrada'}
+                </div>
+                <button class="${abierta ? 'mesa-open' : 'mesa-closed'}" onclick="toggleMesa('${id}', ${abierta})">
+                    ${abierta ? 'Cerrar Mesa' : 'Abrir Mesa'}
+                </button>
+            `;
+            grid.appendChild(div);
+        }
+    }
+
+    window.toggleMesa = async (id, estadoActual) => {
+        await setDoc(doc(db, "mesas", id), { abierta: !estadoActual }, { merge: true });
+    };
+
+    // ==========================================
+    // 2. PEDIDOS EN VIVO Y CORTE
+    // ==========================================
+    let todosLosPedidos = [];
+
+    const q = query(collection(db, "pedidos"), orderBy("timestamp", "desc"));
+    onSnapshot(q, (snapshot) => {
+        const grid = document.getElementById("ordersGrid");
+        grid.innerHTML = "";
+        todosLosPedidos = [];
+        let activos = 0;
+
+        snapshot.docChanges().forEach(change => {
+            if (change.type === "added" && !cargaInicial) tocarCampana();
+        });
+        cargaInicial = false;
+
+        snapshot.forEach(docSnap => {
+            const p = { id: docSnap.id, ...docSnap.data() };
+            todosLosPedidos.push(p);
+
+            if (p.estado === "entregado") return;
+
+            activos++;
+            const card = document.createElement("div");
+            card.className = `order-card ${p.estado}`;
+
+            const badgeHtml = p.tipo === "casa"
+                ? `<span class="casa-tag"><i class="fa-solid fa-bag-shopping"></i> PARA RECOGER</span>`
+                : `<span class="mesa-tag">MESA ${p.mesa}</span>`;
+
+            const telHtml = p.telefono
+                ? `<div style="margin-bottom:8px;"><a href="tel:${p.telefono}" style="color:#1A5276; font-weight:700; text-decoration:none;"><i class="fa-solid fa-phone"></i> Llamar: ${p.telefono}</a></div>`
+                : "";
+
+            const itemsHtml = (p.items || []).map(it => `
+                <div class="order-item">
+                    <strong>${it.cantidad}x ${it.nombre}</strong> ($${it.subtotal})
+                    ${it.ingredientes?.length ? `<div class="order-ing">✓ ${it.ingredientes.join(", ")}</div>` : ""}
+                    ${it.nota ? `<div class="order-note">Nota: ${it.nota}</div>` : ""}
+                </div>
+            `).join("");
+
+            card.innerHTML = `
+                <div class="order-header">
+                    ${badgeHtml}
+                    <span><strong>${p.cliente}</strong> • ${p.horaTexto || ""}</span>
+                </div>
+                ${telHtml}
+                <div>${itemsHtml}</div>
+                <div style="margin-top:8px; font-weight:700; text-align:right; font-size:1.15rem;">
+                    Total: $${p.total}
+                </div>
+                <div class="order-footer">
+                    ${p.estado === "pendiente" ? `<button class="btn-status btn-prep" onclick="cambiarEstado('${p.id}', 'preparando')">Preparando</button>` : ""}
+                    <button class="btn-status btn-done" onclick="cambiarEstado('${p.id}', 'entregado')">Entregado / Cobrado</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        if (activos === 0) {
+            grid.innerHTML = `<p style="padding:20px;">No hay pedidos pendientes en este momento.</p>`;
+        }
+        filtrarVentas();
+    });
+
+    window.cambiarEstado = async (id, nuevoEstado) => {
+        await updateDoc(doc(db, "pedidos", id), { estado: nuevoEstado });
+    };
+
+    // ==========================================
+    // 3. EDITOR DE PRECIOS Y PRODUCTOS
+    // ==========================================
+    const PRODUCTOS_LISTA = [
+        { id: "taco-cecina", cat: "Tacos", nombre: "Taco de Cecina", precio: 25 },
+        { id: "taco-enchilada", cat: "Tacos", nombre: "Taco de Enchilada", precio: 25 },
+        { id: "taco-longaniza", cat: "Tacos", nombre: "Taco de Longaniza", precio: 25 },
+        { id: "taco-chistorra", cat: "Tacos", nombre: "Taco de Chistorra", precio: 25 },
+        { id: "taco-suadero", cat: "Tacos", nombre: "Taco de Suadero", precio: 25 },
+        { id: "taco-tripa", cat: "Tacos", nombre: "Taco de Tripa", precio: 25 },
+        { id: "car-maciza", cat: "Carnitas", nombre: "Taco Carnitas Maciza", precio: 25 },
+        { id: "car-surtido", cat: "Carnitas", nombre: "Taco Carnitas Surtido", precio: 25 },
+        { id: "car-brazuelo", cat: "Carnitas", nombre: "Taco de Brazuelo", precio: 25 },
+        { id: "car-cuero", cat: "Carnitas", nombre: "Taco de Cuero", precio: 25 },
+        { id: "car-cabeza", cat: "Carnitas", nombre: "Taco de Cabeza", precio: 25 },
+        { id: "car-nana", cat: "Carnitas", nombre: "Taco de Nana", precio: 25 },
+        { id: "car-buche", cat: "Carnitas", nombre: "Taco de Buche", precio: 25 },
+        { id: "frap-oreo", cat: "Cafetería - Frappes", nombre: "Frappe Oreo", precio: 65 },
+        { id: "frap-nutella", cat: "Cafetería - Frappes", nombre: "Frappe Nutella", precio: 70 },
+        { id: "frap-mazapan", cat: "Cafetería - Frappes", nombre: "Frappe Mazapán", precio: 65 },
+        { id: "frap-frutos", cat: "Cafetería - Frappes", nombre: "Frappe Frutos Rojos", precio: 65 },
+        { id: "frap-fresa", cat: "Cafetería - Frappes", nombre: "Frappe Fresa", precio: 65 },
+        { id: "frap-frappuchino", cat: "Cafetería - Frappes", nombre: "Frappuchino", precio: 60 },
+        { id: "frap-moka", cat: "Cafetería - Frappes", nombre: "Frappe Moka", precio: 65 },
+        { id: "frap-rompope", cat: "Cafetería - Frappes", nombre: "Frappe Rompope", precio: 65 },
+        { id: "frap-cajeta", cat: "Cafetería - Frappes", nombre: "Frappe Cajeta", precio: 65 },
+        { id: "beb-expresso", cat: "Cafetería - Calientes", nombre: "Expresso", precio: 35 },
+        { id: "beb-americano", cat: "Cafetería - Calientes", nombre: "Americano", precio: 40 },
+        { id: "beb-capuccino", cat: "Cafetería - Calientes", nombre: "Capuccino", precio: 50 },
+        { id: "beb-latte", cat: "Cafetería - Calientes", nombre: "Latte", precio: 50 },
+        { id: "beb-mokaccino", cat: "Cafetería - Calientes", nombre: "Mokaccino", precio: 55 },
+        { id: "beb-afoggato", cat: "Cafetería - Calientes", nombre: "Afoggato", precio: 60 },
+        { id: "beb-matcha", cat: "Cafetería - Calientes", nombre: "Matcha", precio: 60 },
+        { id: "beb-chocolate", cat: "Cafetería - Calientes", nombre: "Chocolate Caliente", precio: 50 },
+        { id: "beb-te", cat: "Cafetería - Calientes", nombre: "Té / Infusión", precio: 35 },
+        { id: "caf-ham-sencilla", cat: "Cafetería - Comida y Postres", nombre: "Hamburguesa Sencilla", precio: 70 },
+        { id: "caf-ham-hawaiana", cat: "Cafetería - Comida y Postres", nombre: "Hamburguesa Hawaiana", precio: 85 },
+        { id: "caf-sincronizadas", cat: "Cafetería - Comida y Postres", nombre: "Sincronizadas", precio: 55 },
+        { id: "caf-salchipulpos", cat: "Cafetería - Comida y Postres", nombre: "Salchipulpos", precio: 45 },
+        { id: "caf-papas", cat: "Cafetería - Comida y Postres", nombre: "Papas a la Francesa", precio: 50 },
+        { id: "caf-salchipapas", cat: "Cafetería - Comida y Postres", nombre: "Salchipapas", precio: 60 },
+        { id: "caf-crepa-dulce", cat: "Cafetería - Comida y Postres", nombre: "Crepa Dulce", precio: 65 },
+        { id: "caf-crepa-salada", cat: "Cafetería - Comida y Postres", nombre: "Crepa Salada", precio: 65 },
+        { id: "caf-marquesita", cat: "Cafetería - Comida y Postres", nombre: "Marquesitas", precio: 60 },
+        { id: "caf-hotcakes", cat: "Cafetería - Comida y Postres", nombre: "Hotcakes", precio: 60 },
+        { id: "caf-minidonas", cat: "Cafetería - Comida y Postres", nombre: "Mini Donas (8 pzs)", precio: 55 },
+        { id: "caf-churros", cat: "Cafetería - Comida y Postres", nombre: "Churros Rellenos", precio: 45 }
+    ];
+
+    window.sincronizarProductosBase = async () => {
+        for (const p of PRODUCTOS_LISTA) {
+            await setDoc(doc(db, "productos", p.id), {
+                nombre: p.nombre,
+                categoria: p.cat,
+                precio: p.precio,
+                activo: true
+            }, { merge: true });
+        }
+        alert("¡Productos sincronizados! Ya puedes cambiar precios y disponibilidad.");
+    };
+
+    onSnapshot(collection(db, "productos"), (snapshot) => {
+        const container = document.getElementById("adminProductsList");
+        if (snapshot.empty) {
+            container.innerHTML = `<p>Presiona el botón de arriba para cargar el catálogo editable.</p>`;
+            return;
+        }
+        const docsMap = {};
+        snapshot.docs.forEach(d => { docsMap[d.id] = d.data(); });
+
+        container.innerHTML = "";
+        let catActual = "";
+
+        PRODUCTOS_LISTA.forEach(base => {
+            const data = docsMap[base.id] || { nombre: base.nombre, precio: base.precio, activo: true };
+            if (base.cat !== catActual) {
+                catActual = base.cat;
+                const h = document.createElement("h3");
+                h.className = "cat-title";
+                h.textContent = catActual.toUpperCase();
+                container.appendChild(h);
+            }
+
+            const row = document.createElement("div");
+            row.className = "prod-row";
+            row.innerHTML = `
+                <div style="flex:1;"><strong>${base.nombre}</strong></div>
+                <div>$<input type="number" value="${data.precio}" onchange="cambiarPrecio('${base.id}', this.value)"></div>
+                <button class="switch-btn ${data.activo !== false ? 'on' : 'off'}" onclick="toggleProd('${base.id}', ${data.activo !== false})">
+                    ${data.activo !== false ? 'Disponible' : 'Apagado'}
+                </button>
+            `;
+            container.appendChild(row);
+        });
+    });
+
+    window.cambiarPrecio = async (id, val) => {
+        await setDoc(doc(db, "productos", id), { precio: Number(val) }, { merge: true });
+    };
+
+    window.toggleProd = async (id, actual) => {
+        await setDoc(doc(db, "productos", id), { activo: !actual }, { merge: true });
+    };
+
+    // ==========================================
+    // 4. HISTORIAL DE VENTAS POR FIN DE SEMANA
+    // ==========================================
+    const hoyStr = new Date().toISOString().split("T")[0];
+    document.getElementById("fechaInicio").value = hoyStr;
+    document.getElementById("fechaFin").value = hoyStr;
+
+    window.filtrarVentas = () => {
+        const ini = document.getElementById("fechaInicio").value;
+        const fin = document.getElementById("fechaFin").value;
+        const tbody = document.getElementById("tablaVentasBody");
+        tbody.innerHTML = "";
+
+        let totalDinero = 0;
+        let totalCount = 0;
+
+        todosLosPedidos.forEach(p => {
+            if (p.estado !== "entregado") return;
+            const f = p.fechaISO || hoyStr;
+            if (ini && f < ini) return;
+            if (fin && f > fin) return;
+
+            totalDinero += Number(p.total || 0);
+            totalCount++;
+
+            const detalle = (p.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(", ");
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${f} ${p.horaTexto || ""}</td>
+                <td>${p.tipo === "casa" ? "Para Recoger" : "Mesa " + p.mesa}</td>
+                <td>${p.cliente}</td>
+                <td>${detalle}</td>
+                <td><strong>$${p.total}</strong></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById("totalVentasRango").textContent = `$${totalDinero}`;
+        document.getElementById("totalPedidosRango").textContent = totalCount;
+    };
+
+    window.reiniciarCorteFinDeSemana = async () => {
+        const ini = document.getElementById("fechaInicio").value;
+        const fin = document.getElementById("fechaFin").value;
+        const total = document.getElementById("totalVentasRango").textContent;
+        const pedidos = document.getElementById("totalPedidosRango").textContent;
+
+        if (!confirm(`¿Deseas archivar el corte del ${ini} al ${fin} (${total}) y limpiar los pedidos entregados de la vista?`)) return;
+
+        await addDoc(collection(db, "cortes_archivados"), {
+            desde: ini,
+            hasta: fin,
+            totalVendido: total,
+            cantidadPedidos: pedidos,
+            fechaCierre: new Date().toLocaleString("es-MX")
+        });
+
+        for (const p of todosLosPedidos) {
+            if (p.estado === "entregado" && (!ini || p.fechaISO >= ini) && (!fin || p.fechaISO <= fin)) {
+                await updateDoc(doc(db, "pedidos", p.id), { estado: "archivado" });
+            }
+        }
+        alert("¡Corte de fin de semana guardado en el historial!");
+    };
+
+    onSnapshot(query(collection(db, "cortes_archivados"), orderBy("fechaCierre", "desc")), (snap) => {
+        const div = document.getElementById("cortesArchivadosList");
+        div.innerHTML = "";
+        snap.forEach(d => {
+            const c = d.data();
+            div.innerHTML += `
+                <div style="background:#FFFDF9; border:2px solid var(--wood-dark); border-radius:10px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <div><strong>Del ${c.desde} al ${c.hasta}</strong> (${c.cantidadPedidos} pedidos)</div>
+                    <strong style="color:var(--festive-green); font-size:1.2rem;">${c.totalVendido}</strong>
+                </div>
+            `;
+        });
+    });
+
+    renderMesasControl();
+</script>
+</body>
+</html>

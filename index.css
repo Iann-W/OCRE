@@ -840,3 +840,64 @@ body {
     color: #D6BC94;
     margin-top: 4px;
 }
+
+/* =========================================
+   ESTILOS ADICIONALES (MODO CASA, MESAS Y RADIOS)
+   ========================================= */
+.mode-pills, .delivery-toggle {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.mode-btn, .del-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 14px;
+    border: 2px solid var(--wood-dark);
+    background-color: #FFFDF9;
+    color: var(--wood-dark);
+    font-family: var(--font-title);
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.mode-btn.active, .del-btn.active {
+    background-color: var(--wood-dark);
+    color: var(--ocre-light);
+    border-color: var(--ocre-gold);
+}
+
+.time-notice {
+    background-color: #E8F8F5;
+    border: 2px solid var(--festive-green);
+    color: #145A32;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.alert-box {
+    background-color: #FDEDEC;
+    border: 2px solid var(--festive-red);
+    color: #922B21;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.checkbox-pill input[type="radio"] {
+    accent-color: var(--festive-red);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}

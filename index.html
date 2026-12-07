@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ocre Café • Entre Tazas | Pide en tu Mesa</title>
+    <title>Ocre Café • Entre Tazas | Menú Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,700;1,600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -13,26 +13,25 @@
 <body>
 
     <div class="mobile-shell">
-        <!-- Guirnalda superior navideña sutil -->
         <div class="festive-banner">
             <i class="fa-solid fa-snowflake"></i> ¡Felices Fiestas en Ocre Café! <i class="fa-solid fa-candy-cane"></i>
         </div>
 
-        <!-- BARRA DE NAVEGACIÓN -->
+        <!-- NAVBAR -->
         <header class="navbar">
             <div class="nav-top">
                 <a href="#inicio" class="nav-logo">
                     <i class="fa-solid fa-mug-hot"></i> Ocre Café <span>• Entre Tazas</span>
                 </a>
                 <div class="mesa-badge" id="mesaIndicator">
-                    <i class="fa-solid fa-chair"></i> Mesa <span id="mesaNumText">--</span>
+                    <i class="fa-solid fa-chair"></i> <span id="mesaNumText">Para Recoger</span>
                 </div>
             </div>
             <nav class="nav-menu">
                 <ul>
-                    <li><a href="#inicio" class="nav-link"><i class="fa-solid fa-house"></i> Inicio</a></li>
+                    <li><a href="#tacos-carnitas" class="nav-link"><i class="fa-solid fa-fire-burner"></i> Tacos y Carnitas</a></li>
                     <li><a href="#bebidas" class="nav-link"><i class="fa-solid fa-mug-saucer"></i> Bebidas</a></li>
-                    <li><a href="#menu" class="nav-link"><i class="fa-solid fa-utensils"></i> Antojos</a></li>
+                    <li><a href="#cafeteria-comida" class="nav-link"><i class="fa-solid fa-utensils"></i> Cafetería</a></li>
                     <li><a href="#contacto" class="nav-link btn-nav"><i class="fa-brands fa-whatsapp"></i> Info</a></li>
                 </ul>
             </nav>
@@ -48,50 +47,73 @@
                 <div class="coffee-beans"><i class="fa-solid fa-seedling"></i></div>
             </div>
             <p class="hero-description">
-                Arma tu pedido desde tu mesa, personaliza tus ingredientes y recíbelo calientito sin hacer fila.
+                Tacos, carnitas, café recién molido y antojos preparados al momento. Personaliza tu orden y pídela directo desde aquí.
             </p>
-            <a href="#bebidas" class="btn-primary">Empezar a Pedir</a>
+            <div class="mode-pills">
+                <button type="button" id="btnModoMesa" class="mode-btn" onclick="seleccionarModo('mesa')">
+                    <i class="fa-solid fa-chair"></i> Estoy en Mesa
+                </button>
+                <button type="button" id="btnModoCasa" class="mode-btn active" onclick="seleccionarModo('casa')">
+                    <i class="fa-solid fa-bag-shopping"></i> Pedir desde Casa
+                </button>
+            </div>
         </section>
 
-        <!-- BEBIDAS -->
+        <!-- SECCIÓN 1: TACOS Y CARNITAS -->
+        <section id="tacos-carnitas" class="food-section">
+            <div class="section-header">
+                <div class="wood-sign">
+                    <h2>TACOS Y CARNITAS</h2>
+                </div>
+                <p>Recién servidos • Elige con cilantro y cebolla</p>
+            </div>
+
+            <h3 class="category-divider"><span><i class="fa-solid fa-pepper-hot"></i> Tacos</span></h3>
+            <div class="food-stack" id="lista-tacos"></div>
+
+            <h3 class="category-divider"><span><i class="fa-solid fa-drumstick-bite"></i> Carnitas</span></h3>
+            <div class="food-stack" id="lista-carnitas"></div>
+        </section>
+
+        <!-- SECCIÓN 2: CAFETERÍA - BEBIDAS -->
         <section id="bebidas" class="drinks-section">
             <div class="section-header">
                 <div class="wood-sign">
-                    <h2>NUESTRAS BEBIDAS</h2>
+                    <h2>CAFETERÍA • BEBIDAS</h2>
                 </div>
-                <p>Toca cualquier bebida para agregarla a tu orden</p>
+                <p>Calientitas o frías para acompañar tu antojo</p>
             </div>
 
             <div class="drinks-stack">
-                <div class="drink-card">
-                    <div class="wood-sign small-sign">
-                        <h3>BEBIDAS CALIENTES Y CAFÉ</h3>
-                    </div>
-                    <ul class="drink-list" id="lista-calientes"></ul>
-                </div>
-
                 <div class="drink-card">
                     <div class="wood-sign small-sign">
                         <h3>FRAPPES</h3>
                     </div>
                     <ul class="drink-list" id="lista-frappes"></ul>
                 </div>
+
+                <div class="drink-card">
+                    <div class="wood-sign small-sign">
+                        <h3>BEBIDAS CALIENTES Y TÉ</h3>
+                    </div>
+                    <ul class="drink-list" id="lista-calientes"></ul>
+                </div>
             </div>
         </section>
 
-        <!-- MENÚ DE COMIDA Y POSTRES -->
-        <section id="menu" class="food-section">
+        <!-- SECCIÓN 3: CAFETERÍA - ANTOJOS Y POSTRES -->
+        <section id="cafeteria-comida" class="food-section">
             <div class="section-header">
                 <div class="wood-sign">
-                    <h2>MENÚ DE ANTOJOS</h2>
+                    <h2>CAFETERÍA • ANTOJOS</h2>
                 </div>
-                <p>Personaliza tus ingredientes con un toque</p>
+                <p>Personaliza cada ingrediente a tu gusto</p>
             </div>
 
-            <h3 class="category-divider"><span><i class="fa-solid fa-utensils"></i> Especialidades Saladas</span></h3>
+            <h3 class="category-divider"><span><i class="fa-solid fa-burger"></i> Snacks y Hamburguesas</span></h3>
             <div class="food-stack" id="lista-salados"></div>
 
-            <h3 class="category-divider"><span><i class="fa-solid fa-cookie-bite"></i> Postres y Dulces</span></h3>
+            <h3 class="category-divider"><span><i class="fa-solid fa-stroopwafel"></i> Crepas, Marquesitas y Dulces</span></h3>
             <div class="food-stack" id="lista-dulces"></div>
         </section>
 
@@ -133,7 +155,7 @@
             <span class="cart-total" id="cartTotal">$0</span>
         </button>
 
-        <!-- MODAL DE PERSONALIZACIÓN (CHECKBOXES) -->
+        <!-- MODAL DE PERSONALIZACIÓN CON CHECKBOXES -->
         <div id="customModal" class="modal-overlay hidden">
             <div class="modal-box">
                 <button class="modal-close" onclick="cerrarModal('customModal')">&times;</button>
@@ -143,13 +165,12 @@
                 <p id="modalItemPrice" class="modal-price">$0</p>
                 <p id="modalItemDesc" class="modal-desc"></p>
 
-                <div id="modalOptionsContainer" class="options-container">
-                    <!-- Aquí se inyectan dinámicamente los checkboxes -->
-                </div>
+                <!-- Contenedor dinámico de grupos de opciones -->
+                <div id="modalOptionsContainer" class="options-container"></div>
 
                 <div class="form-group" style="margin-top: 12px;">
                     <label for="itemNotes">Nota especial (opcional):</label>
-                    <input type="text" id="itemNotes" placeholder="Ej. Sin crema batida, bien doradita...">
+                    <input type="text" id="itemNotes" placeholder="Ej. Bien doradita, sin cebolla...">
                 </div>
 
                 <div class="qty-row">
@@ -167,7 +188,7 @@
             </div>
         </div>
 
-        <!-- MODAL DEL CARRITO Y ENVÍO A BARRA -->
+        <!-- MODAL DEL CARRITO -->
         <div id="cartModal" class="modal-overlay hidden">
             <div class="modal-box">
                 <button class="modal-close" onclick="cerrarModal('cartModal')">&times;</button>
@@ -175,21 +196,48 @@
                     <h3>TU PEDIDO</h3>
                 </div>
 
-                <div class="mesa-selector-box">
-                    <label for="selectMesa"><i class="fa-solid fa-chair"></i> Número de Mesa:</label>
-                    <select id="selectMesa">
-                        <option value="1">Mesa 1</option>
-                        <option value="2">Mesa 2</option>
-                        <option value="3">Mesa 3</option>
-                        <option value="4">Mesa 4</option>
-                        <option value="5">Mesa 5</option>
-                        <option value="6">Mesa 6</option>
-                        <option value="Para llevar">Para llevar</option>
-                    </select>
+                <!-- Selector de tipo de entrega -->
+                <div class="delivery-toggle">
+                    <button type="button" id="cartTabMesa" class="del-btn" onclick="seleccionarModo('mesa')">
+                        <i class="fa-solid fa-chair"></i> En Mesa
+                    </button>
+                    <button type="button" id="cartTabCasa" class="del-btn active" onclick="seleccionarModo('casa')">
+                        <i class="fa-solid fa-house"></i> Desde Casa (Recoger)
+                    </button>
+                </div>
+
+                <!-- BLOQUE SI ES EN MESA -->
+                <div id="bloqueMesa">
+                    <div class="mesa-selector-box">
+                        <label for="selectMesa"><i class="fa-solid fa-chair"></i> Tu Mesa:</label>
+                        <select id="selectMesa">
+                            <option value="1">Mesa 1</option>
+                            <option value="2">Mesa 2</option>
+                            <option value="3">Mesa 3</option>
+                            <option value="4">Mesa 4</option>
+                            <option value="5">Mesa 5</option>
+                            <option value="6">Mesa 6</option>
+                        </select>
+                    </div>
+                    <div id="alertaMesaCerrada" class="alert-box hidden">
+                        <i class="fa-solid fa-lock"></i> Esta mesa está cerrada o deshabilitada por el personal. Pide en barra que la activen para ordenar.
+                    </div>
+                </div>
+
+                <!-- BLOQUE SI ES DESDE CASA -->
+                <div id="bloqueCasa">
+                    <div class="time-notice">
+                        <i class="fa-solid fa-clock"></i> <strong>Tiempo estimado: 15 minutos.</strong><br>
+                        Cuando esté listo tu pedido te llamaremos al número que registres.
+                    </div>
+                    <div class="form-group">
+                        <label for="clienteTelefono">Tu Teléfono (10 dígitos) *:</label>
+                        <input type="tel" id="clienteTelefono" placeholder="Ej. 7771234567" maxlength="10">
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="clienteNombre">Tu nombre (para llamarte o llevarlo):</label>
+                    <label for="clienteNombre">Tu Nombre *:</label>
                     <input type="text" id="clienteNombre" placeholder="Ej. Carlos" required>
                 </div>
 
@@ -210,21 +258,17 @@
         <div id="successModal" class="modal-overlay hidden">
             <div class="modal-box" style="text-align: center;">
                 <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-                <h3 style="color: var(--wood-dark); font-family: var(--font-title); font-size: 1.5rem;">¡PEDIDO RECIBIDO EN BARRA!</h3>
-                <p style="margin: 10px 0 18px;">Ya estamos preparando tu orden con mucho cariño. En un momento te la llevamos a tu mesa.</p>
-                <button class="btn-primary full-width" onclick="cerrarModal('successModal')">¡Listo, gracias!</button>
+                <h3 style="color: var(--wood-dark); font-family: var(--font-title); font-size: 1.5rem;">¡PEDIDO RECIBIDO!</h3>
+                <p id="successMsgText" style="margin: 10px 0 18px;"></p>
+                <button class="btn-primary full-width" onclick="cerrarModal('successModal')">¡Entendido!</button>
             </div>
         </div>
     </div>
 
-    <!-- LÓGICA DE MENÚ, CHECKBOXES Y FIREBASE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
         import { getFirestore, collection, addDoc, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-        // ==========================================
-        // 1. PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE
-        // ==========================================
         const firebaseConfig = {
             apiKey: "AIzaSyB3Ln0rqNxMECfoiLNxOzPGqN7NxcZKLIQ",
             authDomain: "ocre-cafe.firebaseapp.com",
@@ -238,92 +282,197 @@
         const db = getFirestore(app);
 
         // ==========================================
-        // 2. CATÁLOGO BASE CON OPCIONES CHECKBOX
+        // CATÁLOGO COMPLETO (TACOS, CARNITAS Y CAFETERÍA)
         // ==========================================
-        // Nota: Si en Firebase existe la colección "productos", se sincronizará con ella.
-        // Mientras tanto, arranca con este catálogo completo basado en tu menú.
-        let catalogo = [
-            // BEBIDAS CALIENTES Y CAFÉ
-            { id: "esp", cat: "calientes", nombre: "Espresso", precio: 35, desc: "Carga intensa de café puro recién molido", opciones: ["Normal", "Cortado (+leche)", "Con azúcar", "Sin azúcar"], maxOpciones: 2, activo: true },
-            { id: "ame", cat: "calientes", nombre: "Americano", precio: 40, desc: "Clásico, aromático y equilibrado", opciones: ["Caliente", "En las rocas", "Con chorrito de leche"], maxOpciones: 2, activo: true },
-            { id: "cap", cat: "calientes", nombre: "Capuchino", precio: 50, desc: "Espresso con leche vaporizada y espuma cremosa", opciones: ["Leche entera", "Leche deslactosada", "Toque de canela", "Toque de chocolate", "Vainilla"], maxOpciones: 3, activo: true },
-            { id: "lat", cat: "calientes", nombre: "Latte", precio: 50, desc: "Suave combinación de espresso y leche cremosa", opciones: ["Leche entera", "Leche deslactosada", "Vainilla", "Caramelo"], maxOpciones: 2, activo: true },
-            { id: "mok", cat: "calientes", nombre: "Mokachino", precio: 55, desc: "Espresso con chocolate artesanal y espuma", opciones: ["Leche entera", "Leche deslactosada", "Con crema batida"], maxOpciones: 2, activo: true },
-            { id: "aff", cat: "calientes", nombre: "Affogato", precio: 60, desc: "Bola de helado de vainilla ahogada en espresso caliente", opciones: ["Toque de cacao", "Chispas de chocolate"], maxOpciones: 2, activo: true },
-            { id: "cfrio", cat: "calientes", nombre: "Café Frío", precio: 48, desc: "Refrescante extracción fría con hielo", opciones: ["Negro", "Con leche", "Endulzado"], maxOpciones: 2, activo: true },
-            { id: "mat", cat: "calientes", nombre: "Matcha", precio: 60, desc: "Té verde japonés cremoso", opciones: ["Caliente", "Frío en las rocas", "Leche entera", "Leche deslactosada"], maxOpciones: 2, activo: true },
-            { id: "te", cat: "calientes", nombre: "Té / Infusión", precio: 35, desc: "Variedad de infusiones herbales y frutales", opciones: ["Manzanilla", "Hierbabuena", "Frutos Rojos", "Limón"], maxOpciones: 1, activo: true },
+        const TOPPINGS_DULCES = ["Plátano", "Fresa", "Durazno", "Kiwi", "Nuez", "Oreo", "Chispas chocolate", "Cranky", "Chocoretas", "Lunetas", "Coco rallado", "Zarzamoras", "Frambuesas"];
+        const MERMELADAS_DULCES = ["Nutella", "Frutos rojos", "Fresa", "Crema de cacahuate", "Cajeta"];
+        const JARABES_ARRIBA = ["Hershey's arriba", "Lechera arriba"];
+
+        const CATALOGO_DEFAULT = [
+            // TACOS ($25)
+            { id: "taco-cecina", cat: "tacos", nombre: "Taco de Cecina", precio: 25, desc: "Tortilla recién hecha con cecina asada.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "taco-enchilada", cat: "tacos", nombre: "Taco de Enchilada", precio: 25, desc: "Carne enchilada al comal.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "taco-longaniza", cat: "tacos", nombre: "Taco de Longaniza", precio: 25, desc: "Longaniza doradita.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "taco-chistorra", cat: "tacos", nombre: "Taco de Chistorra", precio: 25, desc: "Chistorra jugosa al grill.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "taco-suadero", cat: "tacos", nombre: "Taco de Suadero", precio: 25, desc: "Suadero suave y bien cocido.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "taco-tripa", cat: "tacos", nombre: "Taco de Tripa", precio: 25, desc: "Tripa doradita al gusto.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+
+            // CARNITAS ($25)
+            { id: "car-maciza", cat: "carnitas", nombre: "Taco Carnitas Maciza", precio: 25, desc: "Pura carne magra jugosa.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "car-surtido", cat: "carnitas", nombre: "Taco Carnitas Surtido", precio: 25, desc: "Combinación tradicional de carnitas.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "car-brazuelo", cat: "carnitas", nombre: "Taco de Brazuelo", precio: 25, desc: "Corte suave y jugoso.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "car-cuero", cat: "carnitas", nombre: "Taco de Cuero", precio: 25, desc: "Cuerito suave estilo tradicional.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "car-cabeza", cat: "carnitas", nombre: "Taco de Cabeza", precio: 25, desc: "Suave carne de cabeza al vapor.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "car-nana", cat: "carnitas", nombre: "Taco de Nana", precio: 25, desc: "Corte especial tradicional.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+            { id: "car-buche", cat: "carnitas", nombre: "Taco de Buche", precio: 25, desc: "Buche tierno bien sazonado.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
 
             // FRAPPES
-            { id: "frap-cap", cat: "frappes", nombre: "Frappe Capuchino", precio: 65, desc: "Café frío batido con crema batida", opciones: ["Con crema batida", "Sin crema batida", "Jarabe de chocolate", "Jarabe de caramelo"], maxOpciones: 3, activo: true },
-            { id: "frap-mok", cat: "frappes", nombre: "Frappe Moka", precio: 68, desc: "Mezcla irresistible de café y chocolate", opciones: ["Con crema batida", "Sin crema batida", "Extra chocolate"], maxOpciones: 3, activo: true },
-            { id: "frap-ore", cat: "frappes", nombre: "Frappe Oreo", precio: 70, desc: "Cremoso con trozos de galleta Oreo y jarabe", opciones: ["Con crema batida", "Sin crema batida", "Extra galleta Oreo"], maxOpciones: 3, activo: true },
-            { id: "frap-rom", cat: "frappes", nombre: "Frappe Rompope", precio: 70, desc: "Toque tradicional dulce y especiado", opciones: ["Con crema batida", "Sin crema batida", "Toque de canela"], maxOpciones: 3, activo: true },
-            { id: "frap-maz", cat: "frappes", nombre: "Frappe Mazapán", precio: 70, desc: "Sabor cacahuate tostado con topping especial", opciones: ["Con crema batida", "Sin crema batida", "Extra mazapán"], maxOpciones: 3, activo: true },
-            { id: "frap-nut", cat: "frappes", nombre: "Frappe Nutella", precio: 75, desc: "Cremoso de avellanas y cacao", opciones: ["Con crema batida", "Sin crema batida", "Extra Nutella"], maxOpciones: 3, activo: true },
-            { id: "frap-fre", cat: "frappes", nombre: "Frappe Fresa", precio: 68, desc: "Refrescante mezcla frutal con crema batida", opciones: ["Con crema batida", "Sin crema batida", "Con lechera"], maxOpciones: 3, activo: true },
+            { id: "frap-oreo", cat: "frappes", nombre: "Frappe Oreo", precio: 65, desc: "Cremoso con trozos de galleta Oreo.", grupos: [], activo: true },
+            { id: "frap-nutella", cat: "frappes", nombre: "Frappe Nutella", precio: 70, desc: "Cremoso de avellanas y cacao.", grupos: [], activo: true },
+            { id: "frap-mazapan", cat: "frappes", nombre: "Frappe Mazapán", precio: 65, desc: "Sabor cacahuate tostado.", grupos: [], activo: true },
+            { id: "frap-frutos", cat: "frappes", nombre: "Frappe Frutos Rojos", precio: 65, desc: "Refrescante mezcla de berries.", grupos: [], activo: true },
+            { id: "frap-fresa", cat: "frappes", nombre: "Frappe Fresa", precio: 65, desc: "Dulce mezcla natural de fresa.", grupos: [], activo: true },
+            { id: "frap-frappuchino", cat: "frappes", nombre: "Frappuchino", precio: 60, desc: "El clásico café frío batido.", grupos: [], activo: true },
+            { id: "frap-moka", cat: "frappes", nombre: "Frappe Moka", precio: 65, desc: "Café frío con chocolate.", grupos: [], activo: true },
+            { id: "frap-rompope", cat: "frappes", nombre: "Frappe Rompope", precio: 65, desc: "Toque tradicional dulce.", grupos: [], activo: true },
+            { id: "frap-cajeta", cat: "frappes", nombre: "Frappe Cajeta", precio: 65, desc: "Cremoso con cajeta artesanal.", grupos: [], activo: true },
 
-            // SALADOS
-            { id: "ham", cat: "salados", badge: "Sencilla • Hawaiana", icon: "fa-burger", nombre: "HAMBURGUESA", precio: 75, desc: "Jugosa carne a la parrilla con pan artesanal y queso derretido.", opciones: ["Estilo Sencilla", "Estilo Hawaiana (con piña)", "Con Cebolla", "Con Jitomate", "Con Lechuga", "Con Queso Amarillo", "Cátsup y Mostaza", "Mayonesa"], maxOpciones: 8, activo: true },
-            { id: "hot", cat: "salados", badge: "Clásico • Con Tocino", icon: "fa-hotdog", nombre: "HOT DOG", precio: 45, desc: "Salchicha dorada en pan suave esponjoso.", opciones: ["Con Tocino", "Con Cebolla", "Con Jitomate", "Cátsup", "Mostaza", "Mayonesa"], maxOpciones: 6, activo: true },
-            { id: "sin", cat: "salados", badge: "Jamón y Queso • Especial", icon: "fa-cheese", nombre: "SINCRONIZADAS", precio: 55, desc: "Tortillas doraditas rellenas de jamón y queso fundido.", opciones: ["Jamón y Queso", "Con Piña", "Con Champiñones", "Acompañar con Pico de Gallo", "Acompañar con Guacamole"], maxOpciones: 4, activo: true },
-            { id: "pap", cat: "salados", badge: "Individual • Para Compartir", icon: "fa-bowl-food", nombre: "PAPAS A LA FRANCESA", precio: 50, desc: "Crujientes por fuera y suaves por dentro, sazonadas al punto.", opciones: ["Cátsup", "Queso Amarillo líquido", "Aderezo Ranch", "Salsa Valentina"], maxOpciones: 4, activo: true },
+            // BEBIDAS CALIENTES
+            { id: "beb-expresso", cat: "calientes", nombre: "Expresso", precio: 35, desc: "Carga intensa de café puro.", grupos: [], activo: true },
+            { id: "beb-americano", cat: "calientes", nombre: "Americano", precio: 40, desc: "Clásico aromático y equilibrado.", grupos: [], activo: true },
+            { id: "beb-capuccino", cat: "calientes", nombre: "Capuccino", precio: 50, desc: "Espresso con leche espumada.", grupos: [], activo: true },
+            { id: "beb-latte", cat: "calientes", nombre: "Latte", precio: 50, desc: "Espresso suave con leche cremosa.", grupos: [], activo: true },
+            { id: "beb-mokaccino", cat: "calientes", nombre: "Mokaccino", precio: 55, desc: "Espresso con chocolate y espuma.", grupos: [], activo: true },
+            { id: "beb-afoggato", cat: "calientes", nombre: "Afoggato", precio: 60, desc: "Helado de vainilla con espresso caliente.", grupos: [], activo: true },
+            { id: "beb-matcha", cat: "calientes", nombre: "Matcha", precio: 60, desc: "Té verde japonés cremoso.", grupos: [], activo: true },
+            { id: "beb-chocolate", cat: "calientes", nombre: "Chocolate Caliente", precio: 50, desc: "Chocolate calientito estilo casero.", grupos: [{ titulo: "Elige una opción", tipo: "radio", items: ["Con Crema", "Sin Crema"] }], activo: true },
+            { id: "beb-te", cat: "calientes", nombre: "Té / Infusión", precio: 35, desc: "Infusión caliente reconfortante.", grupos: [{ titulo: "Elige el sabor", tipo: "radio", items: ["Manzanilla", "Limón", "Canela / Manzana", "Frutos Rojos"] }], activo: true },
 
-            // DULCES Y POSTRES
-            { id: "cre", cat: "dulces", badge: "Arma tu Crepa", icon: "fa-stroopwafel", nombre: "CREPAS", precio: 65, desc: "Delgada y doradita, elige tus ingredientes favoritos para el relleno.", opciones: ["Nutella", "Lechera", "Cajeta", "Queso Philadelphia", "Mermelada de Fresa", "Fresa Natural", "Plátano", "Durazno", "Nuez", "Queso de Bola", "Jamón y Queso (Salada)"], maxOpciones: 4, activo: true },
-            { id: "mar", cat: "dulces", badge: "Tradicional • Combinada", icon: "fa-scroll", nombre: "MARQUESITAS", precio: 60, desc: "Crujiente barquillo enrollado estilo tradicional.", opciones: ["Queso de Bola", "Nutella", "Cajeta", "Lechera", "Queso Philadelphia", "Fresa", "Plátano", "Nuez"], maxOpciones: 3, activo: true },
-            { id: "waf", cat: "dulces", badge: "Clásico • Especial", icon: "fa-border-all", nombre: "WAFLES", precio: 65, desc: "Dorados y crujientes por fuera, servidos calientitos.", opciones: ["Crema Batida", "Fresas Frescas", "Plátano", "Nutella", "Cajeta", "Lechera", "Miel de Maple", "Nuez"], maxOpciones: 4, activo: true },
-            { id: "chu", cat: "dulces", badge: "Con Dip a elegir", icon: "fa-wand-magic-sparkles", nombre: "CHURROS", precio: 45, desc: "Recién hechos, crujientes y espolvoreados con azúcar y canela.", opciones: ["Dip de Chocolate", "Dip de Cajeta", "Dip de Lechera", "Azúcar y Canela"], maxOpciones: 2, activo: true },
-            { id: "hotc", cat: "dulces", badge: "Orden 12 pzas", icon: "fa-layer-group", nombre: "MINI HOTCAKES", precio: 60, desc: "Esponjosa torre de 12 mini hotcakes recién hechos.", opciones: ["Nutella", "Lechera", "Cajeta", "Miel de Maple", "Fresas", "Plátano", "Crema Batida", "Chispas de Chocolate"], maxOpciones: 4, activo: true }
+            // CAFETERÍA - SALADOS
+            { id: "caf-ham-sencilla", cat: "salados", icon: "fa-burger", badge: "Personaliza ingredientes", nombre: "Hamburguesa Sencilla", precio: 70, desc: "Jugosa carne a la parrilla con quesos y vegetales frescos.", grupos: [{ titulo: "Selecciona tus ingredientes", tipo: "check", items: ["Queso Oaxaca", "Queso Amarillo", "Cebolla", "Champiñón", "Pepinillo", "Jitomate", "Lechuga", "Chiles"] }], activo: true },
+            { id: "caf-ham-hawaiana", cat: "salados", icon: "fa-burger", badge: "Especial Hawaiana", nombre: "Hamburguesa Hawaiana", precio: 85, desc: "Con piña asada, jamón, tocino y queso manchego.", grupos: [{ titulo: "Selecciona tus ingredientes", tipo: "check", items: ["Tocino", "Tocineta", "Queso Manchego", "Piña", "Jamón"] }], activo: true },
+            { id: "caf-sincronizadas", cat: "salados", icon: "fa-cheese", badge: "Bien doraditas", nombre: "Sincronizadas", precio: 55, desc: "Tortillas rellenas de quesos fundidos y jamón.", grupos: [{ titulo: "Selecciona tus ingredientes", tipo: "check", items: ["Tocino", "Tocineta", "Queso Amarillo", "Queso Oaxaca", "Jamón", "Jitomate", "Cebolla", "Chiles"] }], activo: true },
+            { id: "caf-salchipulpos", cat: "salados", icon: "fa-hotdog", badge: "Botana", nombre: "Salchipulpos", precio: 45, desc: "Crujientes salchipulpos dorados.", grupos: [{ titulo: "Aderezos", tipo: "check", items: ["Cátsup", "Queso líquido", "Salsa Valentina"] }], activo: true },
+            { id: "caf-papas", cat: "salados", icon: "fa-bowl-food", badge: "Crujientes", nombre: "Papas a la Francesa", precio: 50, desc: "Orden de papas doraditas al momento.", grupos: [{ titulo: "Elige acompañamiento", tipo: "check", items: ["Queso", "Cátsup"] }], activo: true },
+            { id: "caf-salchipapas", cat: "salados", icon: "fa-utensils", badge: "Combinado", nombre: "Salchipapas", precio: 60, desc: "Papas a la francesa combinadas con salchicha dorada.", grupos: [{ titulo: "Elige acompañamiento", tipo: "check", items: ["Queso", "Cátsup"] }], activo: true },
+
+            // CAFETERÍA - DULCES
+            { id: "caf-crepa-dulce", cat: "dulces", icon: "fa-stroopwafel", badge: "1 Mermelada + Queso Crema + 1 Topping + Jarabe", nombre: "Crepa Dulce", precio: 65, desc: "Incluye queso crema, 1 mermelada, 1 topping y jarabe. Topping extra +$5.", grupos: [
+                { titulo: "Base Incluida", tipo: "check", items: ["Con Queso Crema"] },
+                { titulo: "1. Elige 1 Mermelada", tipo: "radio", items: MERMELADAS_DULCES },
+                { titulo: "2. Elige Toppings (1° incluido, extras +$5)", tipo: "topping_extra", items: TOPPINGS_DULCES },
+                { titulo: "3. Especial con costo extra", tipo: "helado_extra", items: ["Bola de helado (+$10)"] },
+                { titulo: "4. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+            ], activo: true },
+
+            { id: "caf-crepa-salada", cat: "dulces", icon: "fa-stroopwafel", badge: "Jamón y Pepperoni", nombre: "Crepa Salada", precio: 65, desc: "Crepa doradita rellena de ingredientes salados y queso crema.", grupos: [
+                { titulo: "Base", tipo: "check", items: ["Con Queso Crema"] },
+                { titulo: "Ingredientes Salados", tipo: "check", items: ["Jamón", "Pepperoni"] },
+                { titulo: "Topping Salado", tipo: "check", items: ["Piña"] }
+            ], activo: true },
+
+            { id: "caf-marquesita", cat: "dulces", icon: "fa-scroll", badge: "1 Mermelada + Queso Crema + 1 Topping + Jarabe", nombre: "Marquesitas", precio: 60, desc: "Crujiente barquillo enrollado. 1° topping incluido, extras +$5.", grupos: [
+                { titulo: "Base Incluida", tipo: "check", items: ["Con Queso Crema", "Con Queso de Bola"] },
+                { titulo: "1. Elige 1 Mermelada", tipo: "radio", items: MERMELADAS_DULCES },
+                { titulo: "2. Elige Toppings (1° incluido, extras +$5)", tipo: "topping_extra", items: TOPPINGS_DULCES },
+                { titulo: "3. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+            ], activo: true },
+
+            { id: "caf-hotcakes", cat: "dulces", icon: "fa-layer-group", badge: "1 Topping + Jarabe incluidos", nombre: "Hotcakes", precio: 60, desc: "Esponjosos hotcakes recién hechos. 1° topping incluido, extras +$5.", grupos: [
+                { titulo: "1. Elige Toppings (1° incluido, extras +$5)", tipo: "topping_extra", items: TOPPINGS_DULCES },
+                { titulo: "2. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+            ], activo: true },
+
+            { id: "caf-minidonas", cat: "dulces", icon: "fa-ring", badge: "Orden 8 piezas", nombre: "Mini Donas (8 pzs)", precio: 55, desc: "8 mini donas calientitas. 1 topping y jarabe incluidos.", grupos: [
+                { titulo: "1. Elige 1 Topping", tipo: "radio", items: TOPPINGS_DULCES },
+                { titulo: "2. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+            ], activo: true },
+
+            { id: "caf-churros", cat: "dulces", icon: "fa-wand-magic-sparkles", badge: "Rellenos al gusto", nombre: "Churros Rellenos", precio: 45, desc: "Crujientes churros rellenos recién hechos.", grupos: [
+                { titulo: "Elige tu relleno", tipo: "radio", items: ["Hershey's", "Lechera", "Mermelada de Fresa", "Mermelada Frutos Rojos", "Cajeta"] }
+            ], activo: true }
         ];
 
-        // Sincronizar cambios de productos desde Firebase si tu tía los edita en el admin
+        let catalogo = [...CATALOGO_DEFAULT];
+        let estadoMesas = {}; // { "1": true, "2": false ... }
+
+        // Sincronizar productos desde Firestore
         onSnapshot(collection(db, "productos"), (snapshot) => {
             if (!snapshot.empty) {
-                catalogo = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                const firebaseMap = {};
+                snapshot.docs.forEach(d => { firebaseMap[d.id] = d.data(); });
+                // Mezclar precios y estado activo de Firebase con la estructura de grupos
+                catalogo = CATALOGO_DEFAULT.map(item => {
+                    if (firebaseMap[item.id]) {
+                        return {
+                            ...item,
+                            precio: firebaseMap[item.id].precio ?? item.precio,
+                            activo: firebaseMap[item.id].activo ?? item.activo
+                        };
+                    }
+                    return item;
+                });
             }
             renderMenu();
-        }, (err) => {
-            // Si aún no configuras Firebase, renderiza el catálogo local sin romper nada
-            renderMenu();
+        }, () => renderMenu());
+
+        // Sincronizar estado de mesas (Abierta/Cerrada) desde Firestore
+        onSnapshot(collection(db, "mesas"), (snapshot) => {
+            snapshot.docs.forEach(d => {
+                estadoMesas[d.id] = d.data().abierta !== false;
+            });
+            verificarEstadoMesaSeleccionada();
         });
 
         // ==========================================
-        // 3. DETECTAR MESA DESDE TARJETA NFC (?mesa=X)
+        // CONTROL DE MODO (MESA NFC vs CASA)
         // ==========================================
         const params = new URLSearchParams(window.location.search);
         const mesaUrl = params.get("mesa");
-        const selectMesa = document.getElementById("selectMesa");
-        const mesaNumText = document.getElementById("mesaNumText");
+        let modoPedido = mesaUrl ? "mesa" : "casa";
 
-        if (mesaUrl) {
-            mesaNumText.textContent = mesaUrl;
-            selectMesa.value = mesaUrl;
-        } else {
-            mesaNumText.textContent = "1";
+        const selectMesa = document.getElementById("selectMesa");
+        if (mesaUrl) selectMesa.value = mesaUrl;
+
+        window.seleccionarModo = (modo) => {
+            modoPedido = modo;
+            document.getElementById("btnModoMesa").classList.toggle("active", modo === "mesa");
+            document.getElementById("btnModoCasa").classList.toggle("active", modo === "casa");
+            document.getElementById("cartTabMesa").classList.toggle("active", modo === "mesa");
+            document.getElementById("cartTabCasa").classList.toggle("active", modo === "casa");
+
+            document.getElementById("bloqueMesa").classList.toggle("hidden", modo !== "mesa");
+            document.getElementById("bloqueCasa").classList.toggle("hidden", modo !== "casa");
+
+            actualizarBadgeSuperior();
+            verificarEstadoMesaSeleccionada();
+        };
+
+        function actualizarBadgeSuperior() {
+            const txt = document.getElementById("mesaNumText");
+            txt.textContent = modoPedido === "mesa" ? `Mesa ${selectMesa.value}` : "Desde Casa";
         }
 
         selectMesa.addEventListener("change", () => {
-            mesaNumText.textContent = selectMesa.value;
+            actualizarBadgeSuperior();
+            verificarEstadoMesaSeleccionada();
         });
 
+        function verificarEstadoMesaSeleccionada() {
+            const alerta = document.getElementById("alertaMesaCerrada");
+            const btnEnviar = document.getElementById("btnEnviarOrden");
+            if (modoPedido !== "mesa") {
+                alerta.classList.add("hidden");
+                btnEnviar.disabled = false;
+                return;
+            }
+            const mesaId = `mesa_${selectMesa.value}`;
+            // Si en Firebase la mesa fue marcada como cerrada (false), bloqueamos el envío
+            const abierta = estadoMesas[mesaId] !== false;
+            alerta.classList.toggle("hidden", abierta);
+            btnEnviar.disabled = !abierta;
+        }
+
+        seleccionarModo(modoPedido);
+
         // ==========================================
-        // 4. RENDERIZAR EL MENÚ EN PANTALLA
+        // RENDERIZAR MENÚ POR SECCIONES
         // ==========================================
         function renderMenu() {
-            const listas = {
-                calientes: document.getElementById("lista-calientes"),
+            const contenedores = {
+                tacos: document.getElementById("lista-tacos"),
+                carnitas: document.getElementById("lista-carnitas"),
                 frappes: document.getElementById("lista-frappes"),
+                calientes: document.getElementById("lista-calientes"),
                 salados: document.getElementById("lista-salados"),
                 dulces: document.getElementById("lista-dulces")
             };
-
-            Object.values(listas).forEach(el => el.innerHTML = "");
+            Object.values(contenedores).forEach(el => el.innerHTML = "");
 
             catalogo.forEach(item => {
-                if (item.activo === false) return; // Ocultar si está agotado
+                if (item.activo === false) return;
 
-                if (item.cat === "calientes" || item.cat === "frappes") {
+                if (item.cat === "frappes" || item.cat === "calientes") {
                     const li = document.createElement("li");
                     li.className = "clickable-drink";
                     li.innerHTML = `
@@ -334,36 +483,37 @@
                         <span class="item-detail">${item.desc}</span>
                     `;
                     li.onclick = () => abrirPersonalizacion(item);
-                    listas[item.cat].appendChild(li);
+                    contenedores[item.cat].appendChild(li);
                 } else {
+                    const iconDefault = item.cat === "tacos" ? "fa-pepper-hot" : (item.cat === "carnitas" ? "fa-drumstick-bite" : "fa-utensils");
                     const card = document.createElement("article");
                     card.className = "food-card";
                     card.innerHTML = `
                         <div class="food-top-row">
                             <div class="food-icon-box">
-                                <i class="fa-solid ${item.icon || 'fa-utensils'}"></i>
+                                <i class="fa-solid ${item.icon || iconDefault}"></i>
                             </div>
                             <div class="food-title-box" style="flex:1;">
                                 <div style="display:flex; justify-content:space-between; align-items:center;">
                                     <h4>${item.nombre}</h4>
                                     <span class="price-tag">$${item.precio}</span>
                                 </div>
-                                <span class="variants-badge">${item.badge || 'Personalizable'}</span>
+                                ${item.badge ? `<span class="variants-badge">${item.badge}</span>` : ""}
                             </div>
                         </div>
                         <p class="food-desc">${item.desc}</p>
                         <button class="btn-customize" type="button">
-                            <i class="fa-solid fa-list-check"></i> Elegir Ingredientes y Agregar
+                            <i class="fa-solid fa-list-check"></i> Personalizar y Agregar
                         </button>
                     `;
                     card.querySelector(".btn-customize").onclick = () => abrirPersonalizacion(item);
-                    listas[item.cat].appendChild(card);
+                    contenedores[item.cat].appendChild(card);
                 }
             });
         }
 
         // ==========================================
-        // 5. LÓGICA DE CHECKBOXES Y CARRITO
+        // MODAL DE PERSONALIZACIÓN Y EXTRAS (+$5 / +$10)
         // ==========================================
         let productoActual = null;
         let cantidadActual = 1;
@@ -374,64 +524,87 @@
             cantidadActual = 1;
 
             document.getElementById("modalItemTitle").textContent = item.nombre;
-            document.getElementById("modalItemPrice").textContent = `$${item.precio} c/u`;
+            document.getElementById("modalItemPrice").textContent = `Base: $${item.precio}`;
             document.getElementById("modalItemDesc").textContent = item.desc;
             document.getElementById("itemNotes").value = "";
             document.getElementById("modalQty").textContent = "1";
-            document.getElementById("modalSubtotal").textContent = `$${item.precio}`;
 
             const container = document.getElementById("modalOptionsContainer");
             container.innerHTML = "";
 
-            if (item.opciones && item.opciones.length > 0) {
-                const max = item.maxOpciones || item.opciones.length;
-                container.innerHTML = `<p class="options-title">Selecciona tus opciones (máx. ${max}):</p>`;
+            (item.grupos || []).forEach((grupo, gIdx) => {
+                const groupDiv = document.createElement("div");
+                groupDiv.style.marginBottom = "14px";
+                groupDiv.innerHTML = `<p class="options-title">${grupo.titulo}:</p>`;
+
                 const grid = document.createElement("div");
                 grid.className = "checkbox-grid";
 
-                item.opciones.forEach((op, idx) => {
+                grupo.items.forEach((op) => {
+                    const inputType = grupo.tipo === "radio" ? "radio" : "checkbox";
                     const label = document.createElement("label");
                     label.className = "checkbox-pill";
                     label.innerHTML = `
-                        <input type="checkbox" value="${op}" name="ingrediente">
+                        <input type="${inputType}" value="${op}" name="grupo_${gIdx}" data-tipo="${grupo.tipo}">
                         <span>${op}</span>
                     `;
-                    const checkbox = label.querySelector("input");
-                    checkbox.addEventListener("change", () => {
-                        const checked = grid.querySelectorAll("input:checked");
-                        if (checked.length > max) {
-                            checkbox.checked = false;
-                            alert(`Puedes elegir máximo ${max} opciones para este producto.`);
-                            return;
+                    const inp = label.querySelector("input");
+                    inp.addEventListener("change", () => {
+                        if (inputType === "radio") {
+                            grid.querySelectorAll(".checkbox-pill").forEach(p => p.classList.remove("selected"));
                         }
-                        label.classList.toggle("selected", checkbox.checked);
+                        label.classList.toggle("selected", inp.checked);
+                        recalcularPrecioModal();
                     });
                     grid.appendChild(label);
                 });
-                container.appendChild(grid);
-            }
 
+                groupDiv.appendChild(grid);
+                container.appendChild(groupDiv);
+            });
+
+            recalcularPrecioModal();
             document.getElementById("customModal").classList.remove("hidden");
         };
+
+        function calcularCostoUnitarioActual() {
+            let precio = productoActual.precio;
+            // Toppings extra (+$5 a partir del 2do marcado en grupo topping_extra)
+            const toppingsMarcados = document.querySelectorAll('#modalOptionsContainer input[data-tipo="topping_extra"]:checked').length;
+            if (toppingsMarcados > 1) {
+                precio += (toppingsMarcados - 1) * 5;
+            }
+            // Bola de helado (+$10)
+            const heladoMarcado = document.querySelectorAll('#modalOptionsContainer input[data-tipo="helado_extra"]:checked').length;
+            if (heladoMarcado > 0) {
+                precio += heladoMarcado * 10;
+            }
+            return precio;
+        }
+
+        function recalcularPrecioModal() {
+            const unitario = calcularCostoUnitarioActual();
+            document.getElementById("modalSubtotal").textContent = `$${unitario * cantidadActual}`;
+        }
 
         window.cambiarCantidad = (delta) => {
             cantidadActual = Math.max(1, cantidadActual + delta);
             document.getElementById("modalQty").textContent = cantidadActual;
-            document.getElementById("modalSubtotal").textContent = `$${productoActual.precio * cantidadActual}`;
+            recalcularPrecioModal();
         };
 
         window.confirmarAgregarCarrito = () => {
-            const seleccionados = Array.from(document.querySelectorAll("#modalOptionsContainer input:checked"))
-                .map(cb => cb.value);
+            const seleccionados = Array.from(document.querySelectorAll("#modalOptionsContainer input:checked")).map(el => el.value);
             const nota = document.getElementById("itemNotes").value.trim();
+            const unitario = calcularCostoUnitarioActual();
 
             carrito.push({
                 nombre: productoActual.nombre,
-                precioUnitario: productoActual.precio,
+                precioUnitario: unitario,
                 cantidad: cantidadActual,
                 ingredientes: seleccionados,
                 nota: nota,
-                subtotal: productoActual.precio * cantidadActual
+                subtotal: unitario * cantidadActual
             });
 
             actualizarBarraCarrito();
@@ -476,55 +649,73 @@
             });
 
             document.getElementById("finalTotal").textContent = `$${total}`;
+            verificarEstadoMesaSeleccionada();
             document.getElementById("cartModal").classList.remove("hidden");
         };
 
         window.eliminarDelCarrito = (idx) => {
             carrito.splice(idx, 1);
             actualizarBarraCarrito();
-            if (carrito.length === 0) {
-                cerrarModal("cartModal");
-            } else {
-                abrirCarrito();
-            }
+            if (carrito.length === 0) cerrarModal("cartModal");
+            else abrirCarrito();
         };
 
-        window.cerrarModal = (id) => {
-            document.getElementById(id).classList.add("hidden");
-        };
+        window.cerrarModal = (id) => document.getElementById(id).classList.add("hidden");
 
         // ==========================================
-        // 6. ENVIAR PEDIDO EN TIEMPO REAL A FIREBASE
+        // ENVIAR PEDIDO A FIREBASE
         // ==========================================
         window.enviarPedidoFirebase = async () => {
             if (carrito.length === 0) return;
 
-            const cliente = document.getElementById("clienteNombre").value.trim() || "Cliente en mesa";
-            const mesa = document.getElementById("selectMesa").value;
+            const cliente = document.getElementById("clienteNombre").value.trim();
+            const telefono = document.getElementById("clienteTelefono").value.trim();
+
+            if (!cliente) {
+                alert("Por favor escribe tu nombre para identificar tu pedido.");
+                return;
+            }
+            if (modoPedido === "casa" && telefono.length < 10) {
+                alert("Por favor escribe tu número de teléfono a 10 dígitos para llamarte cuando esté listo.");
+                return;
+            }
+
             const total = carrito.reduce((acc, el) => acc + el.subtotal, 0);
             const btn = document.getElementById("btnEnviarOrden");
-
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Enviando...`;
 
+            // Fecha local YYYY-MM-DD para el filtro de ventas por fin de semana
+            const hoy = new Date();
+            const fechaISO = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+
             try {
                 await addDoc(collection(db, "pedidos"), {
-                    mesa: mesa,
+                    tipo: modoPedido, // "mesa" o "casa"
+                    mesa: modoPedido === "mesa" ? selectMesa.value : "Para Recoger",
                     cliente: cliente,
+                    telefono: modoPedido === "casa" ? telefono : "",
                     items: carrito,
                     total: total,
                     estado: "pendiente",
+                    archivado: false,
+                    fechaISO: fechaISO,
                     timestamp: Date.now(),
-                    horaTexto: new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })
+                    horaTexto: hoy.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })
                 });
+
+                const msg = modoPedido === "casa"
+                    ? `Tu pedido para recoger está en preparación. Tiempo estimado: 15 minutos. Te llamaremos al ${telefono} en cuanto quede listo.`
+                    : `Tu orden de la Mesa ${selectMesa.value} ya llegó a la barra. En un momento te la llevamos.`;
 
                 carrito = [];
                 actualizarBarraCarrito();
                 cerrarModal("cartModal");
+                document.getElementById("successMsgText").textContent = msg;
                 document.getElementById("successModal").classList.remove("hidden");
             } catch (error) {
-                console.error("Error al enviar pedido:", error);
-                alert("No se pudo conectar con la barra. Verifica tu conexión o avisa en mostrador.");
+                console.error(error);
+                alert("Hubo un error de conexión al enviar el pedido. Intenta de nuevo.");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fa-solid fa-bell-concierge"></i> Mandar Pedido a Barra`;

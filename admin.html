@@ -1,256 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barra y Admin | Ocre Café</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-cream: #FDF6E7;
-            --wood-dark: #4A2511;
-            --ocre-gold: #D98A2B;
-            --festive-red: #B8292F;
-            --festive-green: #1E5631;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; }
-        body { background: #2A160B; color: #3B1E0E; }
-        .container { max-width: 900px; margin: 0 auto; min-height: 100vh; background: var(--bg-cream); padding-bottom: 40px; }
-        header { background: var(--wood-dark); color: #FFFDF9; padding: 14px 18px; border-bottom: 4px solid var(--ocre-gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        header h1 { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: var(--ocre-gold); }
-        .btn-sound { background: var(--festive-red); color: white; border: 2px solid #F4C97A; padding: 8px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; }
-        .btn-sound.active { background: var(--festive-green); }
-
-        .tabs { display: flex; background: #3E1D0B; }
-        .tab-btn { flex: 1; padding: 12px; background: none; border: none; color: #D6BC94; font-family: 'Oswald', sans-serif; font-size: 1.05rem; cursor: pointer; border-bottom: 3px solid transparent; }
-        .tab-btn.active { color: #FFFDF9; border-bottom-color: var(--ocre-gold); background: rgba(255,255,255,0.08); }
-
-        .section { padding: 18px; }
-        .hidden { display: none; }
-
-        /* Tarjetas de pedidos */
-        .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-        .order-card { background: #FFFDF9; border: 3px solid var(--wood-dark); border-radius: 14px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .order-card.pendiente { border-color: var(--festive-red); }
-        .order-card.preparando { border-color: var(--ocre-gold); }
-        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #D6BC94; padding-bottom: 8px; margin-bottom: 10px; }
-        .mesa-tag { background: var(--festive-red); color: white; font-family: 'Oswald', sans-serif; padding: 3px 10px; border-radius: 8px; font-size: 1.1rem; }
-        .order-item { padding: 6px 0; border-bottom: 1px solid #F3E4C8; }
-        .order-ing { font-size: 0.85rem; color: #6B4226; margin-left: 12px; }
-        .order-note { font-size: 0.82rem; color: var(--festive-red); font-weight: 700; margin-left: 12px; }
-        .order-footer { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .btn-status { flex: 1; padding: 9px; border: none; border-radius: 8px; font-weight: 700; color: white; cursor: pointer; font-size: 0.9rem; }
-        .btn-prep { background: var(--ocre-gold); color: #2D1407; }
-        .btn-done { background: var(--festive-green); }
-
-        /* Corte de caja y productos */
-        .stats-bar { background: var(--wood-dark); color: white; padding: 16px; border-radius: 12px; display: flex; justify-content: space-around; margin-bottom: 20px; text-align: center; }
-        .stats-bar h3 { font-size: 0.85rem; color: #F4C97A; }
-        .stats-bar p { font-family: 'Oswald', sans-serif; font-size: 1.8rem; }
-
-        .prod-row { background: #FFFDF9; border: 2px solid var(--wood-dark); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .prod-row input[type="number"] { width: 75px; padding: 6px; border: 1.5px solid var(--ocre-gold); border-radius: 6px; font-weight: 700; }
-        .switch-btn { padding: 6px 12px; border-radius: 8px; border: none; font-weight: 700; color: white; cursor: pointer; }
-        .on { background: var(--festive-green); }
-        .off { background: #888; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitio en mantenimiento</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+    }
+    p {
+      color: #4b5563;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    a.btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+    a.btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <header>
-        <h1><i class="fa-solid fa-mug-hot"></i> OCRE CAFÉ • BARRA</h1>
-        <button id="btnSound" class="btn-sound" onclick="activarSonido()">
-            <i class="fa-solid fa-volume-xmark"></i> Toca para Activar Timbre
-        </button>
-    </header>
-
-    <div class="tabs">
-        <button class="tab-btn active" onclick="cambiarTab('pedidos', this)">PEDIDOS EN VIVO</button>
-        <button class="tab-btn" onclick="cambiarTab('admin', this)">MENÚ Y VENTAS</button>
-    </div>
-
-    <!-- PESTAÑA 1: PEDIDOS EN VIVO -->
-    <div id="tab-pedidos" class="section">
-        <div id="ordersGrid" class="orders-grid">
-            <p>Esperando pedidos de las mesas...</p>
-        </div>
-    </div>
-
-    <!-- PESTAÑA 2: ADMINISTRACIÓN Y CORTE -->
-    <div id="tab-admin" class="section hidden">
-        <div class="stats-bar">
-            <div>
-                <h3>VENTAS ENTREGADAS</h3>
-                <p id="totalVentas">$0</p>
-            </div>
-            <div>
-                <h3>PEDIDOS COMPLETADOS</h3>
-                <p id="totalOrdenes">0</p>
-            </div>
-        </div>
-
-        <h3 style="margin-bottom: 12px; font-family: 'Oswald', sans-serif;">CONTROL DE DISPONIBILIDAD Y PRECIOS</h3>
-        <p style="font-size: 0.85rem; margin-bottom: 14px;">Apaga un producto si se acabó algún ingrediente para que no lo pidan en mesa.</p>
-        <div id="adminProductsList"></div>
-    </div>
-</div>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, doc, updateDoc, setDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-
-    // PEGA AQUÍ LA MISMA CONFIGURACIÓN DE FIREBASE QUE EN index.html
-    const firebaseConfig = {
-            apiKey: "AIzaSyB3Ln0rqNxMECfoiLNxOzPGqN7NxcZKLIQ",
-            authDomain: "ocre-cafe.firebaseapp.com",
-            projectId: "ocre-cafe",
-            storageBucket: "ocre-cafe.firebasestorage.app",
-            messagingSenderId: "126999537297",
-            appId: "1:126999537297:web:7378cf2d58fb2b56fd0130"
-        };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    let sonidoActivo = false;
-    let cargaInicial = true;
-
-    // Sonido tipo campanita generado por código (no requiere archivos mp3 externos)
-    function tocarCampana() {
-        if (!sonidoActivo) return;
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime); // Nota La5
-        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
-        gain.gain.setValueAtTime(0.4, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.6);
-    }
-
-    window.activarSonido = () => {
-        sonidoActivo = true;
-        tocarCampana();
-        const btn = document.getElementById("btnSound");
-        btn.classList.add("active");
-        btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> Timbre Activo`;
-    };
-
-    window.cambiarTab = (tab, el) => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        el.classList.add("active");
-        document.getElementById("tab-pedidos").classList.toggle("hidden", tab !== "pedidos");
-        document.getElementById("tab-admin").classList.toggle("hidden", tab !== "admin");
-    };
-
-    // Escuchar pedidos en tiempo real
-    const q = query(collection(db, "pedidos"), orderBy("timestamp", "desc"));
-    onSnapshot(q, (snapshot) => {
-        const grid = document.getElementById("ordersGrid");
-        grid.innerHTML = "";
-
-        let ventas = 0;
-        let completados = 0;
-        let activos = 0;
-
-        snapshot.docChanges().forEach(change => {
-            if (change.type === "added" && !cargaInicial) {
-                tocarCampana();
-            }
-        });
-        cargaInicial = false;
-
-        snapshot.forEach(docSnap => {
-            const p = docSnap.data();
-            const id = docSnap.id;
-
-            if (p.estado === "entregado") {
-                ventas += p.total;
-                completados++;
-                return;
-            }
-
-            activos++;
-            const card = document.createElement("div");
-            card.className = `order-card ${p.estado}`;
-
-            const itemsHtml = p.items.map(it => `
-                <div class="order-item">
-                    <strong>${it.cantidad}x ${it.nombre}</strong> ($${it.subtotal})
-                    ${it.ingredientes?.length ? `<div class="order-ing">✓ ${it.ingredientes.join(", ")}</div>` : ""}
-                    ${it.nota ? `<div class="order-note">Nota: ${it.nota}</div>` : ""}
-                </div>
-            `).join("");
-
-            card.innerHTML = `
-                <div class="order-header">
-                    <span class="mesa-tag">MESA ${p.mesa}</span>
-                    <span><strong>${p.cliente}</strong> • ${p.horaTexto || ""}</span>
-                </div>
-                <div>${itemsHtml}</div>
-                <div style="margin-top:8px; font-weight:700; text-align:right; font-size:1.1rem;">
-                    Total: $${p.total}
-                </div>
-                <div class="order-footer">
-                    ${p.estado === "pendiente" ? `<button class="btn-status btn-prep" onclick="cambiarEstado('${id}', 'preparando')">Preparando</button>` : ""}
-                    <button class="btn-status btn-done" onclick="cambiarEstado('${id}', 'entregado')">Entregado / Cobrado</button>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
-
-        if (activos === 0) {
-            grid.innerHTML = `<p style="padding:20px; text-align:center;">No hay pedidos pendientes en este momento.</p>`;
-        }
-
-        document.getElementById("totalVentas").textContent = `$${ventas}`;
-        document.getElementById("totalOrdenes").textContent = completados;
-    });
-
-    window.cambiarEstado = async (id, nuevoEstado) => {
-        await updateDoc(doc(db, "pedidos", id), { estado: nuevoEstado });
-    };
-
-    // Cargar productos en panel Admin para activar/desactivar o cambiar precio
-    onSnapshot(collection(db, "productos"), (snapshot) => {
-        const list = document.getElementById("adminProductsList");
-        if (snapshot.empty) {
-            list.innerHTML = `<p>Aún no has subido productos a Firebase. Una vez que los agregues en Firestore aparecerán aquí.</p>`;
-            return;
-        }
-        list.innerHTML = "";
-        snapshot.forEach(docSnap => {
-            const prod = docSnap.data();
-            const row = document.createElement("div");
-            row.className = "prod-row";
-            row.innerHTML = `
-                <div style="flex:1;">
-                    <strong>${prod.nombre}</strong>
-                </div>
-                <div>
-                    $<input type="number" value="${prod.precio}" onchange="actualizarPrecio('${docSnap.id}', this.value)">
-                </div>
-                <button class="switch-btn ${prod.activo !== false ? 'on' : 'off'}" onclick="toggleActivo('${docSnap.id}', ${prod.activo !== false})">
-                    ${prod.activo !== false ? 'Disponible' : 'Agotado'}
-                </button>
-            `;
-            list.appendChild(row);
-        });
-    });
-
-    window.actualizarPrecio = async (id, nuevoPrecio) => {
-        await updateDoc(doc(db, "productos", id), { precio: Number(nuevoPrecio) });
-    };
-
-    window.toggleActivo = async (id, estadoActual) => {
-        await updateDoc(doc(db, "productos", id), { activo: !estadoActual });
-    };
-</script>
+  <main class="card">
+    <span class="badge">Mantenimiento temporal</span>
+    <h1>Volvemos muy pronto</h1>
+    <p>Estamos mejorando el sitio para darte una mejor experiencia. Vuelve a intentarlo en unos minutos.</p>
+    <a class="btn" href="mailto:contacto@tudominio.com">Contáctanos</a>
+  </main>
 </body>
 </html>
