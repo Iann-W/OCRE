@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ocre Café • Tacos | Menú Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,700;1,600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="mobile-shell">
+        <div class="festive-banner">
+            <i class="fa-solid fa-fire-burner"></i> Tacos Recién Hechos • Ocre Café <i class="fa-solid fa-pepper-hot"></i>
+        </div>
+
+        <!-- NAVBAR DE LAS 3 PÁGINAS -->
+        <header class="navbar">
+            <div class="nav-top">
+                <a href="index.html" class="nav-logo page-switch">
+                    <i class="fa-solid fa-mug-hot"></i> Ocre Café <span>• Entre Tazas</span>
+                </a>
+                <div class="mesa-badge" id="mesaIndicator">
+                    <i class="fa-solid fa-chair"></i> <span id="mesaNumText">Desde Casa</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html" class="nav-link page-switch"><i class="fa-solid fa-mug-saucer"></i> Cafetería</a></li>
+                    <li><a href="tacos.html" class="nav-link btn-nav page-switch"><i class="fa-solid fa-pepper-hot"></i> Tacos</a></li>
+                    <li><a href="carnitas.html" class="nav-link page-switch"><i class="fa-solid fa-drumstick-bite"></i> Carnitas</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- PORTADA TACOS -->
+        <section id="inicio" class="hero">
+            <div class="emblem-circle">
+                <div class="coffee-steam"><i class="fa-solid fa-fire"></i></div>
+                <h1 class="brand-title">Ocre</h1>
+                <h2 class="brand-subtitle">Tacos</h2>
+                <div class="brand-tagline"><span>• AL COMAL •</span></div>
+                <div class="coffee-beans"><i class="fa-solid fa-pepper-hot"></i></div>
+            </div>
+            <p class="hero-description">
+                Cecina, enchilada, longaniza, chistorra, suadero y tripa. Elige si los quieres con cilantro y cebolla.
+            </p>
+            <div class="mode-pills">
+                <button type="button" id="btnModoMesa" class="mode-btn" onclick="seleccionarModo('mesa')">
+                    <i class="fa-solid fa-chair"></i> Estoy en Mesa
+                </button>
+                <button type="button" id="btnModoCasa" class="mode-btn active" onclick="seleccionarModo('casa')">
+                    <i class="fa-solid fa-bag-shopping"></i> Pedir desde Casa
+                </button>
+            </div>
+        </section>
+
+        <!-- LISTA DE TACOS -->
+        <section class="food-section">
+            <div class="section-header">
+                <div class="wood-sign">
+                    <h2>NUESTROS TACOS</h2>
+                </div>
+                <p>Personaliza cada orden con cilantro y cebolla</p>
+            </div>
+            <div class="food-stack" id="lista-tacos"></div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 <strong>Ocre Café • Entre Tazas</strong></p>
+        </footer>
+
+        <!-- CARRITO FLOTANTE Y MODALES COMPARTIDOS -->
+        <button id="floatingCartBtn" class="floating-cart hidden" onclick="abrirCarrito()">
+            <div class="cart-left">
+                <span class="cart-count" id="cartCount">0</span>
+                <span>Ver mi pedido</span>
+            </div>
+            <span class="cart-total" id="cartTotal">$0</span>
+        </button>
+
+        <div id="customModal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <button class="modal-close" onclick="cerrarModal('customModal')">&times;</button>
+                <div class="wood-sign small-sign"><h3 id="modalItemTitle">PRODUCTO</h3></div>
+                <p id="modalItemPrice" class="modal-price">$0</p>
+                <p id="modalItemDesc" class="modal-desc"></p>
+                <div id="modalOptionsContainer" class="options-container"></div>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label for="itemNotes">Nota especial (opcional):</label>
+                    <input type="text" id="itemNotes" placeholder="Ej. Bien doradito, con salsa aparte...">
+                </div>
+                <div class="qty-row">
+                    <span>Cantidad:</span>
+                    <div class="qty-controls">
+                        <button type="button" onclick="cambiarCantidad(-1)">-</button>
+                        <span id="modalQty">1</span>
+                        <button type="button" onclick="cambiarCantidad(1)">+</button>
+                    </div>
+                </div>
+                <button class="btn-primary full-width" onclick="confirmarAgregarCarrito()">
+                    Agregar al Pedido • <span id="modalSubtotal">$0</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="cartModal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <button class="modal-close" onclick="cerrarModal('cartModal')">&times;</button>
+                <div class="wood-sign small-sign"><h3>TU PEDIDO</h3></div>
+                <div class="delivery-toggle">
+                    <button type="button" id="cartTabMesa" class="del-btn" onclick="seleccionarModo('mesa')"><i class="fa-solid fa-chair"></i> En Mesa</button>
+                    <button type="button" id="cartTabCasa" class="del-btn active" onclick="seleccionarModo('casa')"><i class="fa-solid fa-house"></i> Desde Casa (Recoger)</button>
+                </div>
+                <div id="bloqueMesa">
+                    <div class="mesa-selector-box">
+                        <label for="selectMesa"><i class="fa-solid fa-chair"></i> Tu Mesa:</label>
+                        <select id="selectMesa">
+                            <option value="1">Mesa 1</option><option value="2">Mesa 2</option><option value="3">Mesa 3</option>
+                            <option value="4">Mesa 4</option><option value="5">Mesa 5</option><option value="6">Mesa 6</option>
+                        </select>
+                    </div>
+                    <div id="alertaMesaCerrada" class="alert-box hidden">
+                        <i class="fa-solid fa-lock"></i> Esta mesa está cerrada o deshabilitada. Pide en barra que la activen para ordenar.
+                    </div>
+                </div>
+                <div id="bloqueCasa">
+                    <div class="time-notice">
+                        <i class="fa-solid fa-clock"></i> <strong>Tiempo estimado: 15 minutos.</strong><br>
+                        Cuando esté listo tu pedido te llamaremos al número que registres.
+                    </div>
+                    <div class="form-group">
+                        <label for="clienteTelefono">Tu Teléfono (10 dígitos) *:</label>
+                        <input type="tel" id="clienteTelefono" placeholder="Ej. 7771234567" maxlength="10">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="clienteNombre">Tu Nombre *:</label>
+                    <input type="text" id="clienteNombre" placeholder="Ej. Carlos" required>
+                </div>
+                <div id="cartItemsList" class="cart-items-list"></div>
+                <div class="cart-summary">
+                    <span>Total a pagar:</span>
+                    <strong id="finalTotal">$0</strong>
+                </div>
+                <button id="btnEnviarOrden" class="btn-primary full-width btn-send" onclick="enviarPedidoFirebase()">
+                    <i class="fa-solid fa-bell-concierge"></i> Mandar Pedido a Barra
+                </button>
+            </div>
+        </div>
+
+        <div id="successModal" class="modal-overlay hidden">
+            <div class="modal-box" style="text-align: center;">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h3 style="color: var(--wood-dark); font-family: var(--font-title); font-size: 1.5rem;">¡PEDIDO RECIBIDO!</h3>
+                <p id="successMsgText" style="margin: 10px 0 18px;"></p>
+                <button class="btn-primary full-width" onclick="cerrarModal('successModal')">¡Entendido!</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
