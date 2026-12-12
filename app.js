@@ -113,13 +113,21 @@ function guardarCarritoLocal() {
 // DETECCIÓN AUTOMÁTICA: NFC (?mesa=X) vs LINK NORMAL (CASA)
 // ==========================================
 const params = new URLSearchParams(window.location.search);
-const mesaUrl = params.get("mesa");
+const mesaRaw = params.get("mesa");
+const mesaUrl = mesaRaw ? mesaRaw.replace(/\D/g, "") : null; // Limpia cualquier texto extra y deja solo el número
 
 // Si trae ?mesa= en la URL, es tarjeta NFC -> modo "mesa". Si NO trae, es link normal -> modo "casa".
 let modoPedido = mesaUrl ? "mesa" : "casa";
 
 const selectMesa = document.getElementById("selectMesa");
 if (selectMesa && mesaUrl) {
+    // Si el número de mesa no existe en el <select>, lo crea automáticamente para que nunca salga vacío
+    if (!Array.from(selectMesa.options).some(opt => opt.value === mesaUrl)) {
+        const opt = document.createElement("option");
+        opt.value = mesaUrl;
+        opt.textContent = `Mesa ${mesaUrl}`;
+        selectMesa.appendChild(opt);
+    }
     selectMesa.value = mesaUrl;
     selectMesa.disabled = true; // Bloquea el selector para que no cambien de mesa
 }
@@ -448,10 +456,14 @@ function verificarUbicacionEnLocal() {
                     reject(`Estás a ${Math.round(distancia)} metros del local. Para pedir desde mesa debes estar dentro de Ocre Café.`);
                 }
             },
-            () => {
-                reject("Necesitamos confirmar tu ubicación para validar que estás en la mesa. Activa el permiso de ubicación e intenta de nuevo.");
+            (err) => {
+                if (err.code === 1) {
+                    reject("Permiso denegado: en iPhone ve a Ajustes > Privacidad y seguridad > Localización > Sitios web de Safari y elige 'Al usar la app'.");
+                } else {
+                    reject("No se pudo obtener tu señal GPS dentro del local. Acércate un poco a la entrada o conecta el Wi-Fi e intenta de nuevo.");
+                }
             },
-            { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+            { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
         );
     });
 }
