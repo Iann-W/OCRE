@@ -1,524 +1,481 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin y Barra | Ocre Café</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-cream: #FDF6E7;
-            --wood-dark: #4A2511;
-            --ocre-gold: #D98A2B;
-            --festive-red: #B8292F;
-            --festive-green: #1E5631;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Fredoka', sans-serif; }
-        body { background: #2A160B; color: #3B1E0E; }
-        .container { max-width: 980px; margin: 0 auto; min-height: 100vh; background: var(--bg-cream); padding-bottom: 50px; }
-        header { background: var(--wood-dark); color: #FFFDF9; padding: 14px 18px; border-bottom: 4px solid var(--ocre-gold); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        header h1 { font-family: 'Oswald', sans-serif; font-size: 1.4rem; color: var(--ocre-gold); }
-        .btn-sound { background: var(--festive-red); color: white; border: 2px solid #F4C97A; padding: 8px 14px; border-radius: 20px; font-weight: 700; cursor: pointer; }
-        .btn-sound.active { background: var(--festive-green); }
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-        .tabs { display: flex; background: #3E1D0B; }
-        .tab-btn { flex: 1; padding: 12px 8px; background: none; border: none; color: #D6BC94; font-family: 'Oswald', sans-serif; font-size: 1rem; cursor: pointer; border-bottom: 3px solid transparent; }
-        .tab-btn.active { color: #FFFDF9; border-bottom-color: var(--ocre-gold); background: rgba(255,255,255,0.08); }
+const firebaseConfig = {
+    apiKey: "AIzaSyB3Ln0rqNxMECfoiLNxOzPGqN7NxcZKLIQ",
+    authDomain: "ocre-cafe.firebaseapp.com",
+    projectId: "ocre-cafe",
+    storageBucket: "ocre-cafe.firebasestorage.app",
+    messagingSenderId: "126999537297",
+    appId: "1:126999537297:web:7378cf2d58fb2b56fd0130"
+};
 
-        .section { padding: 18px; }
-        .hidden { display: none; }
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-        /* Control de Mesas */
-        .mesas-bar { background: #FFFDF9; border: 2.5px solid var(--wood-dark); border-radius: 14px; padding: 14px; margin-bottom: 20px; }
-        .mesas-bar h3 { font-family: 'Oswald', sans-serif; margin-bottom: 10px; font-size: 1.1rem; }
-        .mesas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; }
-        .mesa-card { border: 2px solid var(--wood-dark); border-radius: 10px; padding: 10px; text-align: center; background: #FDF6E7; }
-        .mesa-card button { margin-top: 6px; width: 100%; padding: 6px; border: none; border-radius: 6px; font-weight: 700; color: white; cursor: pointer; }
-        .mesa-open { background: var(--festive-green); }
-        .mesa-closed { background: var(--festive-red); }
+// ==========================================
+// CATÁLOGO COMPLETO (COMPARTIDO POR LAS 3 PÁGINAS)
+// ==========================================
+const TOPPINGS_DULCES = ["Plátano", "Fresa", "Durazno", "Kiwi", "Nuez", "Oreo", "Chispas chocolate", "Cranky", "Chocoretas", "Lunetas", "Coco rallado", "Zarzamoras", "Frambuesas"];
+const MERMELADAS_DULCES = ["Nutella", "Frutos rojos", "Fresa", "Crema de cacahuate", "Cajeta"];
+const JARABES_ARRIBA = ["Hershey's arriba", "Lechera arriba"];
 
-        /* Tarjetas de pedidos */
-        .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-        .order-card { background: #FFFDF9; border: 3px solid var(--wood-dark); border-radius: 14px; padding: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-        .order-card.pendiente { border-color: var(--festive-red); }
-        .order-card.preparando { border-color: var(--ocre-gold); }
-        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #D6BC94; padding-bottom: 8px; margin-bottom: 10px; }
-        .mesa-tag { background: var(--festive-red); color: white; font-family: 'Oswald', sans-serif; padding: 3px 10px; border-radius: 8px; font-size: 1rem; }
-        .casa-tag { background: #1A5276; color: white; font-family: 'Oswald', sans-serif; padding: 3px 10px; border-radius: 8px; font-size: 1rem; }
-        .order-item { padding: 6px 0; border-bottom: 1px solid #F3E4C8; }
-        .order-ing { font-size: 0.85rem; color: #6B4226; margin-left: 12px; }
-        .order-note { font-size: 0.82rem; color: var(--festive-red); font-weight: 700; margin-left: 12px; }
-        .order-footer { margin-top: 12px; display: flex; gap: 8px; }
-        .btn-status { flex: 1; padding: 9px; border: none; border-radius: 8px; font-weight: 700; color: white; cursor: pointer; }
-        .btn-prep { background: var(--ocre-gold); color: #2D1407; }
-        .btn-done { background: var(--festive-green); }
+const CATALOGO_DEFAULT = [
+    // TACOS
+    { id: "taco-cecina", cat: "tacos", nombre: "Taco de Cecina", precio: 25, desc: "Tortilla recién hecha con cecina asada.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "taco-enchilada", cat: "tacos", nombre: "Taco de Enchilada", precio: 25, desc: "Carne enchilada al comal.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "taco-longaniza", cat: "tacos", nombre: "Taco de Longaniza", precio: 25, desc: "Longaniza doradita.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "taco-chistorra", cat: "tacos", nombre: "Taco de Chistorra", precio: 25, desc: "Chistorra jugosa al grill.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "taco-suadero", cat: "tacos", nombre: "Taco de Suadero", precio: 25, desc: "Suadero suave y bien cocido.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "taco-tripa", cat: "tacos", nombre: "Taco de Tripa", precio: 25, desc: "Tripa doradita al gusto.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
 
-        /* Editor de precios */
-        .cat-title { font-family: 'Oswald', sans-serif; background: var(--wood-dark); color: var(--ocre-gold); padding: 8px 14px; border-radius: 8px; margin: 18px 0 10px; }
-        .prod-row { background: #FFFDF9; border: 2px solid var(--wood-dark); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .prod-row input[type="number"] { width: 80px; padding: 6px; border: 2px solid var(--ocre-gold); border-radius: 6px; font-weight: 700; font-size: 1rem; }
-        .switch-btn { padding: 7px 12px; border-radius: 8px; border: none; font-weight: 700; color: white; cursor: pointer; min-width: 95px; }
-        .on { background: var(--festive-green); }
-        .off { background: #7F8C8D; }
+    // CARNITAS
+    { id: "car-maciza", cat: "carnitas", nombre: "Taco Carnitas Maciza", precio: 25, desc: "Pura carne magra jugosa.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "car-surtido", cat: "carnitas", nombre: "Taco Carnitas Surtido", precio: 25, desc: "Combinación tradicional de carnitas.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "car-brazuelo", cat: "carnitas", nombre: "Taco de Brazuelo", precio: 25, desc: "Corte suave y jugoso.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "car-cuero", cat: "carnitas", nombre: "Taco de Cuero", precio: 25, desc: "Cuerito suave estilo tradicional.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "car-cabeza", cat: "carnitas", nombre: "Taco de Cabeza", precio: 25, desc: "Suave carne de cabeza al vapor.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "car-nana", cat: "carnitas", nombre: "Taco de Nana", precio: 25, desc: "Corte especial tradicional.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
+    { id: "car-buche", cat: "carnitas", nombre: "Taco de Buche", precio: 25, desc: "Buche tierno bien sazonado.", grupos: [{ titulo: "Verdura", tipo: "check", items: ["Con Cilantro", "Con Cebolla"] }], activo: true },
 
-        /* Historial y Corte Fin de Semana */
-        .filter-box { background: #FFFDF9; border: 2.5px solid var(--wood-dark); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
-        .filter-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 10px; }
-        .filter-row label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
-        .filter-row input[type="date"] { padding: 8px; border: 2px solid var(--ocre-gold); border-radius: 8px; font-size: 0.95rem; }
-        .btn-action { padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; color: white; }
-        .stats-bar { background: var(--wood-dark); color: white; padding: 16px; border-radius: 12px; display: flex; justify-content: space-around; margin-bottom: 18px; text-align: center; }
-        .stats-bar h3 { font-size: 0.85rem; color: #F4C97A; }
-        .stats-bar p { font-family: 'Oswald', sans-serif; font-size: 1.9rem; }
+    // FRAPPES
+    { id: "frap-oreo", cat: "frappes", nombre: "Frappe Oreo", precio: 65, desc: "Cremoso con trozos de galleta Oreo.", grupos: [], activo: true },
+    { id: "frap-nutella", cat: "frappes", nombre: "Frappe Nutella", precio: 70, desc: "Cremoso de avellanas y cacao.", grupos: [], activo: true },
+    { id: "frap-mazapan", cat: "frappes", nombre: "Frappe Mazapán", precio: 65, desc: "Sabor cacahuate tostado.", grupos: [], activo: true },
+    { id: "frap-frutos", cat: "frappes", nombre: "Frappe Frutos Rojos", precio: 65, desc: "Refrescante mezcla de berries.", grupos: [], activo: true },
+    { id: "frap-fresa", cat: "frappes", nombre: "Frappe Fresa", precio: 65, desc: "Dulce mezcla natural de fresa.", grupos: [], activo: true },
+    { id: "frap-frappuchino", cat: "frappes", nombre: "Frappuchino", precio: 60, desc: "El clásico café frío batido.", grupos: [], activo: true },
+    { id: "frap-moka", cat: "frappes", nombre: "Frappe Moka", precio: 65, desc: "Café frío con chocolate.", grupos: [], activo: true },
+    { id: "frap-rompope", cat: "frappes", nombre: "Frappe Rompope", precio: 65, desc: "Toque tradicional dulce.", grupos: [], activo: true },
+    { id: "frap-cajeta", cat: "frappes", nombre: "Frappe Cajeta", precio: 65, desc: "Cremoso con cajeta artesanal.", grupos: [], activo: true },
 
-        table { width: 100%; border-collapse: collapse; background: #FFFDF9; border: 2px solid var(--wood-dark); font-size: 0.9rem; }
-        th { background: var(--wood-dark); color: white; padding: 10px; text-align: left; font-family: 'Oswald', sans-serif; }
-        td { padding: 9px 10px; border-bottom: 1px solid #E5D3B3; }
-    </style>
-</head>
-<body>
+    // BEBIDAS CALIENTES
+    { id: "beb-expresso", cat: "calientes", nombre: "Expresso", precio: 35, desc: "Carga intensa de café puro.", grupos: [], activo: true },
+    { id: "beb-americano", cat: "calientes", nombre: "Americano", precio: 40, desc: "Clásico aromático y equilibrado.", grupos: [], activo: true },
+    { id: "beb-capuccino", cat: "calientes", nombre: "Capuccino", precio: 50, desc: "Espresso con leche espumada.", grupos: [], activo: true },
+    { id: "beb-latte", cat: "calientes", nombre: "Latte", precio: 50, desc: "Espresso suave con leche cremosa.", grupos: [], activo: true },
+    { id: "beb-mokaccino", cat: "calientes", nombre: "Mokaccino", precio: 55, desc: "Espresso con chocolate y espuma.", grupos: [], activo: true },
+    { id: "beb-afoggato", cat: "calientes", nombre: "Afoggato", precio: 60, desc: "Helado de vainilla con espresso caliente.", grupos: [], activo: true },
+    { id: "beb-matcha", cat: "calientes", nombre: "Matcha", precio: 60, desc: "Té verde japonés cremoso.", grupos: [], activo: true },
+    { id: "beb-chocolate", cat: "calientes", nombre: "Chocolate Caliente", precio: 50, desc: "Chocolate calientito estilo casero.", grupos: [{ titulo: "Elige una opción", tipo: "radio", items: ["Con Crema", "Sin Crema"] }], activo: true },
+    { id: "beb-te", cat: "calientes", nombre: "Té / Infusión", precio: 35, desc: "Infusión caliente reconfortante.", grupos: [{ titulo: "Elige el sabor", tipo: "radio", items: ["Manzanilla", "Limón", "Canela / Manzana", "Frutos Rojos"] }], activo: true },
 
-<div class="container">
-    <header>
-        <h1><i class="fa-solid fa-mug-hot"></i> OCRE CAFÉ • PANEL ADMIN</h1>
-        <button id="btnSound" class="btn-sound" onclick="activarSonido()">
-            <i class="fa-solid fa-volume-xmark"></i> Activar Timbre
-        </button>
-    </header>
+    // CAFETERÍA - SALADOS
+    { id: "caf-ham-sencilla", cat: "salados", icon: "fa-burger", badge: "Personaliza ingredientes", nombre: "Hamburguesa Sencilla", precio: 70, desc: "Jugosa carne a la parrilla con quesos y vegetales frescos.", grupos: [{ titulo: "Selecciona tus ingredientes", tipo: "check", items: ["Queso Oaxaca", "Queso Amarillo", "Cebolla", "Champiñón", "Pepinillo", "Jitomate", "Lechuga", "Chiles"] }], activo: true },
+    { id: "caf-ham-hawaiana", cat: "salados", icon: "fa-burger", badge: "Especial Hawaiana", nombre: "Hamburguesa Hawaiana", precio: 85, desc: "Con piña asada, jamón, tocino y queso manchego.", grupos: [{ titulo: "Selecciona tus ingredientes", tipo: "check", items: ["Tocino", "Tocineta", "Queso Manchego", "Piña", "Jamón"] }], activo: true },
+    { id: "caf-sincronizadas", cat: "salados", icon: "fa-cheese", badge: "Bien doraditas", nombre: "Sincronizadas", precio: 55, desc: "Tortillas rellenas de quesos fundidos y jamón.", grupos: [{ titulo: "Selecciona tus ingredientes", tipo: "check", items: ["Tocino", "Tocineta", "Queso Amarillo", "Queso Oaxaca", "Jamón", "Jitomate", "Cebolla", "Chiles"] }], activo: true },
+    { id: "caf-salchipulpos", cat: "salados", icon: "fa-hotdog", badge: "Botana", nombre: "Salchipulpos", precio: 45, desc: "Crujientes salchipulpos dorados.", grupos: [{ titulo: "Aderezos", tipo: "check", items: ["Cátsup", "Queso líquido", "Salsa Valentina"] }], activo: true },
+    { id: "caf-papas", cat: "salados", icon: "fa-bowl-food", badge: "Crujientes", nombre: "Papas a la Francesa", precio: 50, desc: "Orden de papas doraditas al momento.", grupos: [{ titulo: "Elige acompañamiento", tipo: "check", items: ["Queso", "Cátsup"] }], activo: true },
+    { id: "caf-salchipapas", cat: "salados", icon: "fa-utensils", badge: "Combinado", nombre: "Salchipapas", precio: 60, desc: "Papas a la francesa combinadas con salchicha dorada.", grupos: [{ titulo: "Elige acompañamiento", tipo: "check", items: ["Queso", "Cátsup"] }], activo: true },
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="cambiarTab('pedidos', this)">PEDIDOS Y MESAS</button>
-        <button class="tab-btn" onclick="cambiarTab('precios', this)">PRECIOS Y MENÚ</button>
-        <button class="tab-btn" onclick="cambiarTab('ventas', this)">FIN DE SEMANA</button>
-    </div>
+    // CAFETERÍA - DULCES
+    { id: "caf-crepa-dulce", cat: "dulces", icon: "fa-stroopwafel", badge: "1 Mermelada + Queso Crema + 1 Topping + Jarabe", nombre: "Crepa Dulce", precio: 65, desc: "Incluye queso crema, 1 mermelada, 1 topping y jarabe. Topping extra +$5.", grupos: [
+        { titulo: "Base Incluida", tipo: "check", items: ["Con Queso Crema"] },
+        { titulo: "1. Elige 1 Mermelada", tipo: "radio", items: MERMELADAS_DULCES },
+        { titulo: "2. Elige Toppings (1° incluido, extras +$5)", tipo: "topping_extra", items: TOPPINGS_DULCES },
+        { titulo: "3. Especial con costo extra", tipo: "helado_extra", items: ["Bola de helado (+$10)"] },
+        { titulo: "4. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+    ], activo: true },
+    { id: "caf-crepa-salada", cat: "dulces", icon: "fa-stroopwafel", badge: "Jamón y Pepperoni", nombre: "Crepa Salada", precio: 65, desc: "Crepa doradita rellena de ingredientes salados y queso crema.", grupos: [
+        { titulo: "Base", tipo: "check", items: ["Con Queso Crema"] },
+        { titulo: "Ingredientes Salados", tipo: "check", items: ["Jamón", "Pepperoni"] },
+        { titulo: "Topping Salado", tipo: "check", items: ["Piña"] }
+    ], activo: true },
+    { id: "caf-marquesita", cat: "dulces", icon: "fa-scroll", badge: "1 Mermelada + Queso Crema + 1 Topping + Jarabe", nombre: "Marquesitas", precio: 60, desc: "Crujiente barquillo enrollado. 1° topping incluido, extras +$5.", grupos: [
+        { titulo: "Base Incluida", tipo: "check", items: ["Con Queso Crema", "Con Queso de Bola"] },
+        { titulo: "1. Elige 1 Mermelada", tipo: "radio", items: MERMELADAS_DULCES },
+        { titulo: "2. Elige Toppings (1° incluido, extras +$5)", tipo: "topping_extra", items: TOPPINGS_DULCES },
+        { titulo: "3. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+    ], activo: true },
+    { id: "caf-hotcakes", cat: "dulces", icon: "fa-layer-group", badge: "1 Topping + Jarabe incluidos", nombre: "Hotcakes", precio: 60, desc: "Esponjosos hotcakes recién hechos. 1° topping incluido, extras +$5.", grupos: [
+        { titulo: "1. Elige Toppings (1° incluido, extras +$5)", tipo: "topping_extra", items: TOPPINGS_DULCES },
+        { titulo: "2. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+    ], activo: true },
+    { id: "caf-minidonas", cat: "dulces", icon: "fa-ring", badge: "Orden 8 piezas", nombre: "Mini Donas (8 pzs)", precio: 55, desc: "8 mini donas calientitas. 1 topping y jarabe incluidos.", grupos: [
+        { titulo: "1. Elige 1 Topping", tipo: "radio", items: TOPPINGS_DULCES },
+        { titulo: "2. Jarabe arriba (elige 1)", tipo: "radio", items: JARABES_ARRIBA }
+    ], activo: true },
+    { id: "caf-churros", cat: "dulces", icon: "fa-wand-magic-sparkles", badge: "Rellenos al gusto", nombre: "Churros Rellenos", precio: 45, desc: "Crujientes churros rellenos recién hechos.", grupos: [
+        { titulo: "Elige tu relleno", tipo: "radio", items: ["Hershey's", "Lechera", "Mermelada de Fresa", "Mermelada Frutos Rojos", "Cajeta"] }
+    ], activo: true }
+];
 
-    <!-- PESTAÑA 1: PEDIDOS EN VIVO Y CONTROL DE MESAS -->
-    <div id="tab-pedidos" class="section">
-        <div class="mesas-bar">
-            <h3><i class="fa-solid fa-lock"></i> CONTROL DE MESAS NFC (Cierra la mesa cuando el cliente se vaya)</h3>
-            <div class="mesas-grid" id="mesasGrid"></div>
-        </div>
+let catalogo = [...CATALOGO_DEFAULT];
+let estadoMesas = {};
 
-        <h3 style="font-family:'Oswald', sans-serif; margin-bottom:12px;">ÓRDENES EN CURSO</h3>
-        <div id="ordersGrid" class="orders-grid">
-            <p>Cargando pedidos...</p>
-        </div>
-    </div>
+// Carrito compartido entre index.html, tacos.html y carnitas.html
+let carrito = JSON.parse(localStorage.getItem("ocre_carrito") || "[]");
+function guardarCarritoLocal() {
+    localStorage.setItem("ocre_carrito", JSON.stringify(carrito));
+}
 
-    <!-- PESTAÑA 2: CAMBIAR PRECIOS Y HABILITAR/DESHABILITAR -->
-    <div id="tab-precios" class="section hidden">
-        <div style="background:#FFFDF9; border:2px dashed var(--ocre-gold); padding:14px; border-radius:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div>
-                <strong>¿Primera vez abriendo el panel?</strong>
-                <p style="font-size:0.85rem;">Presiona este botón una sola vez para sincronizar todos los productos.</p>
-            </div>
-            <button onclick="sincronizarProductosBase()" class="btn-action" style="background:var(--ocre-gold); color:#2D1407;">
-                <i class="fa-solid fa-rotate"></i> Cargar / Sincronizar Productos
-            </button>
-        </div>
-        <div id="adminProductsList"></div>
-    </div>
+// ==========================================
+// DETECCIÓN AUTOMÁTICA: NFC (?mesa=X) vs LINK NORMAL (CASA)
+// ==========================================
+const params = new URLSearchParams(window.location.search);
+const mesaRaw = params.get("mesa");
+const mesaUrl = mesaRaw ? mesaRaw.replace(/\D/g, "") : null;
 
-    <!-- PESTAÑA 3: HISTORIAL DE VENTAS POR FIN DE SEMANA -->
-    <div id="tab-ventas" class="section hidden">
-        <div class="filter-box">
-            <h3 style="font-family:'Oswald', sans-serif;">CORTE DE VENTAS POR FIN DE SEMANA</h3>
-            <div class="filter-row">
-                <div>
-                    <label for="fechaInicio">De qué día:</label>
-                    <input type="date" id="fechaInicio">
-                </div>
-                <div>
-                    <label for="fechaFin">A qué día:</label>
-                    <input type="date" id="fechaFin">
-                </div>
-                <button class="btn-action" style="background:var(--wood-dark);" onclick="filtrarVentas()">
-                    <i class="fa-solid fa-magnifying-glass"></i> Ver Ventas
-                </button>
-                <button class="btn-action" style="background:var(--festive-red);" onclick="reiniciarCorteFinDeSemana()">
-                    <i class="fa-solid fa-box-archive"></i> Reiniciar / Archivar Fin de Semana
-                </button>
-            </div>
-        </div>
+// Si trae ?mesa= en la URL, es tarjeta NFC -> modo "mesa". Si NO trae, es link normal -> modo "casa".
+let modoPedido = mesaUrl ? "mesa" : "casa";
 
-        <div class="stats-bar">
-            <div>
-                <h3>TOTAL VENDIDO EN RANGO</h3>
-                <p id="totalVentasRango">$0</p>
-            </div>
-            <div>
-                <h3>PEDIDOS EN RANGO</h3>
-                <p id="totalPedidosRango">0</p>
-            </div>
-        </div>
-
-        <div style="overflow-x:auto; margin-bottom:24px;">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Fecha / Hora</th>
-                        <th>Mesa / Tipo</th>
-                        <th>Cliente</th>
-                        <th>Detalle del Pedido</th>
-                        <th>Total</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaVentasBody"></tbody>
-            </table>
-        </div>
-
-        <h3 style="font-family:'Oswald', sans-serif; margin-bottom:10px;">HISTORIAL DE CORTES ARCHIVADOS</h3>
-        <div id="cortesArchivadosList"></div>
-    </div>
-</div>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, doc, updateDoc, setDoc, addDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyB3Ln0rqNxMECfoiLNxOzPGqN7NxcZKLIQ",
-        authDomain: "ocre-cafe.firebaseapp.com",
-        projectId: "ocre-cafe",
-        storageBucket: "ocre-cafe.firebasestorage.app",
-        messagingSenderId: "126999537297",
-        appId: "1:126999537297:web:7378cf2d58fb2b56fd0130"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    // ==========================================
-    // TIMBRE SONORO Y PESTAÑAS
-    // ==========================================
-    let sonidoActivo = false;
-    let cargaInicial = true;
-
-    function tocarCampana() {
-        if (!sonidoActivo) return;
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
-        gain.gain.setValueAtTime(0.4, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.6);
+const selectMesa = document.getElementById("selectMesa");
+if (selectMesa && mesaUrl) {
+    if (!Array.from(selectMesa.options).some(opt => opt.value === mesaUrl)) {
+        const opt = document.createElement("option");
+        opt.value = mesaUrl;
+        opt.textContent = `Mesa ${mesaUrl}`;
+        selectMesa.appendChild(opt);
     }
+    selectMesa.value = mesaUrl;
+    selectMesa.disabled = true;
+}
 
-    window.activarSonido = () => {
-        sonidoActivo = true;
-        tocarCampana();
-        const btn = document.getElementById("btnSound");
-        btn.classList.add("active");
-        btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> Timbre Activo`;
-    };
-
-    window.cambiarTab = (tab, el) => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        el.classList.add("active");
-        document.getElementById("tab-pedidos").classList.toggle("hidden", tab !== "pedidos");
-        document.getElementById("tab-precios").classList.toggle("hidden", tab !== "precios");
-        document.getElementById("tab-ventas").classList.toggle("hidden", tab !== "ventas");
-        if (tab === "ventas") filtrarVentas();
-    };
-
-    // ==========================================
-    // 1. CONTROL DE MESAS NFC (ABRIR / CERRAR)
-    // ==========================================
-    const TOTAL_MESAS = 6;
-    let mesasEstado = {};
-
-    onSnapshot(collection(db, "mesas"), (snap) => {
-        snap.docs.forEach(d => { mesasEstado[d.id] = d.data().abierta !== false; });
-        renderMesasControl();
-    });
-
-    function renderMesasControl() {
-        const grid = document.getElementById("mesasGrid");
-        grid.innerHTML = "";
-        for (let i = 1; i <= TOTAL_MESAS; i++) {
-            const id = `mesa_${i}`;
-            const abierta = mesasEstado[id] !== false;
-            const div = document.createElement("div");
-            div.className = "mesa-card";
-            div.innerHTML = `
-                <strong>MESA ${i}</strong>
-                <div style="font-size:0.8rem; color:${abierta ? '#1E5631' : '#B8292F'}; font-weight:700;">
-                    ${abierta ? '● Activa' : '● Cerrada'}
-                </div>
-                <button class="${abierta ? 'mesa-open' : 'mesa-closed'}" onclick="toggleMesa('${id}', ${abierta})">
-                    ${abierta ? 'Cerrar Mesa' : 'Abrir Mesa'}
-                </button>
-            `;
-            grid.appendChild(div);
-        }
+// Propaga ?mesa=X a los botones de Cafetería / Tacos / Carnitas si venían de NFC
+document.querySelectorAll("a.page-switch").forEach(link => {
+    const url = new URL(link.getAttribute("href"), window.location.href);
+    if (mesaUrl) {
+        url.searchParams.set("mesa", mesaUrl);
+    } else {
+        url.searchParams.delete("mesa");
     }
+    link.setAttribute("href", url.pathname + url.search);
+});
 
-    window.toggleMesa = async (id, estadoActual) => {
-        await setDoc(doc(db, "mesas", id), { abierta: !estadoActual }, { merge: true });
-    };
+window.seleccionarModo = (modo) => {
+    modoPedido = modo;
 
-    // ==========================================
-    // 2. PEDIDOS EN VIVO Y CORTE
-    // ==========================================
-    let todosLosPedidos = [];
+    const pills = document.querySelector(".mode-pills");
+    const delToggle = document.querySelector(".delivery-toggle");
+    if (pills) pills.style.display = "none";
+    if (delToggle) delToggle.style.display = "none";
 
-    const q = query(collection(db, "pedidos"), orderBy("timestamp", "desc"));
-    onSnapshot(q, (snapshot) => {
-        const grid = document.getElementById("ordersGrid");
-        grid.innerHTML = "";
-        todosLosPedidos = [];
-        let activos = 0;
+    document.getElementById("bloqueMesa")?.classList.toggle("hidden", modo !== "mesa");
+    document.getElementById("bloqueCasa")?.classList.toggle("hidden", modo !== "casa");
 
-        snapshot.docChanges().forEach(change => {
-            if (change.type === "added" && !cargaInicial) tocarCampana();
+    actualizarBadgeSuperior();
+    verificarEstadoMesaSeleccionada();
+};
+
+function actualizarBadgeSuperior() {
+    const txt = document.getElementById("mesaNumText");
+    if (txt) {
+        txt.textContent = modoPedido === "mesa" ? `Mesa ${mesaUrl}` : "Para Recoger";
+    }
+}
+
+function verificarEstadoMesaSeleccionada() {
+    const alerta = document.getElementById("alertaMesaCerrada");
+    const btnEnviar = document.getElementById("btnEnviarOrden");
+    if (!alerta || !btnEnviar) return;
+
+    if (modoPedido !== "mesa") {
+        alerta.classList.add("hidden");
+        btnEnviar.disabled = false;
+        return;
+    }
+    const mesaId = `mesa_${mesaUrl}`;
+    const abierta = estadoMesas[mesaId] !== false;
+    alerta.classList.toggle("hidden", abierta);
+    btnEnviar.disabled = !abierta;
+}
+
+// ==========================================
+// SINCRONIZAR PRODUCTOS Y MESAS CON FIREBASE
+// ==========================================
+onSnapshot(collection(db, "productos"), (snapshot) => {
+    if (!snapshot.empty) {
+        const firebaseMap = {};
+        snapshot.docs.forEach(d => { firebaseMap[d.id] = d.data(); });
+        catalogo = CATALOGO_DEFAULT.map(item => {
+            if (firebaseMap[item.id]) {
+                return {
+                    ...item,
+                    precio: firebaseMap[item.id].precio ?? item.precio,
+                    activo: firebaseMap[item.id].activo ?? item.activo
+                };
+            }
+            return item;
         });
-        cargaInicial = false;
+    }
+    renderMenu();
+}, () => renderMenu());
 
-        snapshot.forEach(docSnap => {
-            const p = { id: docSnap.id, ...docSnap.data() };
-            todosLosPedidos.push(p);
+onSnapshot(collection(db, "mesas"), (snapshot) => {
+    snapshot.docs.forEach(d => {
+        estadoMesas[d.id] = d.data().abierta !== false;
+    });
+    verificarEstadoMesaSeleccionada();
+});
 
-            if (p.estado === "entregado") return;
+// ==========================================
+// RENDERIZAR SOLO LOS CONTENEDORES DE LA PÁGINA ACTUAL
+// ==========================================
+function renderMenu() {
+    const contenedores = {
+        tacos: document.getElementById("lista-tacos"),
+        carnitas: document.getElementById("lista-carnitas"),
+        frappes: document.getElementById("lista-frappes"),
+        calientes: document.getElementById("lista-calientes"),
+        salados: document.getElementById("lista-salados"),
+        dulces: document.getElementById("lista-dulces")
+    };
 
-            activos++;
-            const card = document.createElement("div");
-            card.className = `order-card ${p.estado}`;
+    Object.values(contenedores).forEach(el => { if (el) el.innerHTML = ""; });
 
-            const badgeHtml = p.tipo === "casa"
-                ? `<span class="casa-tag"><i class="fa-solid fa-bag-shopping"></i> PARA RECOGER</span>`
-                : `<span class="mesa-tag">MESA ${p.mesa}</span>`;
+    catalogo.forEach(item => {
+        if (item.activo === false) return;
+        const contenedor = contenedores[item.cat];
+        if (!contenedor) return;
 
-            const telHtml = p.telefono
-                ? `<div style="margin-bottom:8px;"><a href="tel:${p.telefono}" style="color:#1A5276; font-weight:700; text-decoration:none;"><i class="fa-solid fa-phone"></i> Llamar: ${p.telefono}</a></div>`
-                : "";
-
-            const itemsHtml = (p.items || []).map(it => `
-                <div class="order-item">
-                    <strong>${it.cantidad}x ${it.nombre}</strong> ($${it.subtotal})
-                    ${it.ingredientes?.length ? `<div class="order-ing">✓ ${it.ingredientes.join(", ")}</div>` : ""}
-                    ${it.nota ? `<div class="order-note">Nota: ${it.nota}</div>` : ""}
+        if (item.cat === "frappes" || item.cat === "calientes") {
+            const li = document.createElement("li");
+            li.className = "clickable-drink";
+            li.innerHTML = `
+                <div class="drink-row-top">
+                    <span class="item-name"><i class="fa-solid fa-heart"></i> ${item.nombre}</span>
+                    <span class="price-pill">$${item.precio} <i class="fa-solid fa-plus"></i></span>
                 </div>
-            `).join("");
-
+                <span class="item-detail">${item.desc}</span>
+            `;
+            li.onclick = () => abrirPersonalizacion(item);
+            contenedor.appendChild(li);
+        } else {
+            const iconDefault = item.cat === "tacos" ? "fa-pepper-hot" : (item.cat === "carnitas" ? "fa-drumstick-bite" : "fa-utensils");
+            const card = document.createElement("article");
+            card.className = "food-card";
             card.innerHTML = `
-                <div class="order-header">
-                    ${badgeHtml}
-                    <span><strong>${p.cliente}</strong> • ${p.horaTexto || ""}</span>
+                <div class="food-top-row">
+                    <div class="food-icon-box">
+                        <i class="fa-solid ${item.icon || iconDefault}"></i>
+                    </div>
+                    <div class="food-title-box" style="flex:1;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4>${item.nombre}</h4>
+                            <span class="price-tag">$${item.precio}</span>
+                        </div>
+                        ${item.badge ? `<span class="variants-badge">${item.badge}</span>` : ""}
+                    </div>
                 </div>
-                ${telHtml}
-                <div>${itemsHtml}</div>
-                <div style="margin-top:8px; font-weight:700; text-align:right; font-size:1.15rem;">
-                    Total: $${p.total}
-                </div>
-                <div class="order-footer">
-                    ${p.estado === "pendiente" ? `<button class="btn-status btn-prep" onclick="cambiarEstado('${p.id}', 'preparando')">Preparando</button>` : ""}
-                    <button class="btn-status btn-done" onclick="cambiarEstado('${p.id}', 'entregado')">Entregado / Cobrado</button>
-                </div>
-            `;
-            grid.appendChild(card);
-        });
-
-        if (activos === 0) {
-            grid.innerHTML = `<p style="padding:20px;">No hay pedidos pendientes en este momento.</p>`;
-        }
-        filtrarVentas();
-    });
-
-    window.cambiarEstado = async (id, nuevoEstado) => {
-        await updateDoc(doc(db, "pedidos", id), { estado: nuevoEstado });
-    };
-
-    // ==========================================
-    // 3. EDITOR DE PRECIOS Y PRODUCTOS
-    // ==========================================
-    const PRODUCTOS_LISTA = [
-        { id: "taco-cecina", cat: "Tacos", nombre: "Taco de Cecina", precio: 25 },
-        { id: "taco-enchilada", cat: "Tacos", nombre: "Taco de Enchilada", precio: 25 },
-        { id: "taco-longaniza", cat: "Tacos", nombre: "Taco de Longaniza", precio: 25 },
-        { id: "taco-chistorra", cat: "Tacos", nombre: "Taco de Chistorra", precio: 25 },
-        { id: "taco-suadero", cat: "Tacos", nombre: "Taco de Suadero", precio: 25 },
-        { id: "taco-tripa", cat: "Tacos", nombre: "Taco de Tripa", precio: 25 },
-        { id: "car-maciza", cat: "Carnitas", nombre: "Taco Carnitas Maciza", precio: 25 },
-        { id: "car-surtido", cat: "Carnitas", nombre: "Taco Carnitas Surtido", precio: 25 },
-        { id: "car-brazuelo", cat: "Carnitas", nombre: "Taco de Brazuelo", precio: 25 },
-        { id: "car-cuero", cat: "Carnitas", nombre: "Taco de Cuero", precio: 25 },
-        { id: "car-cabeza", cat: "Carnitas", nombre: "Taco de Cabeza", precio: 25 },
-        { id: "car-nana", cat: "Carnitas", nombre: "Taco de Nana", precio: 25 },
-        { id: "car-buche", cat: "Carnitas", nombre: "Taco de Buche", precio: 25 },
-        { id: "frap-oreo", cat: "Cafetería - Frappes", nombre: "Frappe Oreo", precio: 65 },
-        { id: "frap-nutella", cat: "Cafetería - Frappes", nombre: "Frappe Nutella", precio: 70 },
-        { id: "frap-mazapan", cat: "Cafetería - Frappes", nombre: "Frappe Mazapán", precio: 65 },
-        { id: "frap-frutos", cat: "Cafetería - Frappes", nombre: "Frappe Frutos Rojos", precio: 65 },
-        { id: "frap-fresa", cat: "Cafetería - Frappes", nombre: "Frappe Fresa", precio: 65 },
-        { id: "frap-frappuchino", cat: "Cafetería - Frappes", nombre: "Frappuchino", precio: 60 },
-        { id: "frap-moka", cat: "Cafetería - Frappes", nombre: "Frappe Moka", precio: 65 },
-        { id: "frap-rompope", cat: "Cafetería - Frappes", nombre: "Frappe Rompope", precio: 65 },
-        { id: "frap-cajeta", cat: "Cafetería - Frappes", nombre: "Frappe Cajeta", precio: 65 },
-        { id: "beb-expresso", cat: "Cafetería - Calientes", nombre: "Expresso", precio: 35 },
-        { id: "beb-americano", cat: "Cafetería - Calientes", nombre: "Americano", precio: 40 },
-        { id: "beb-capuccino", cat: "Cafetería - Calientes", nombre: "Capuccino", precio: 50 },
-        { id: "beb-latte", cat: "Cafetería - Calientes", nombre: "Latte", precio: 50 },
-        { id: "beb-mokaccino", cat: "Cafetería - Calientes", nombre: "Mokaccino", precio: 55 },
-        { id: "beb-afoggato", cat: "Cafetería - Calientes", nombre: "Afoggato", precio: 60 },
-        { id: "beb-matcha", cat: "Cafetería - Calientes", nombre: "Matcha", precio: 60 },
-        { id: "beb-chocolate", cat: "Cafetería - Calientes", nombre: "Chocolate Caliente", precio: 50 },
-        { id: "beb-te", cat: "Cafetería - Calientes", nombre: "Té / Infusión", precio: 35 },
-        { id: "caf-ham-sencilla", cat: "Cafetería - Comida y Postres", nombre: "Hamburguesa Sencilla", precio: 70 },
-        { id: "caf-ham-hawaiana", cat: "Cafetería - Comida y Postres", nombre: "Hamburguesa Hawaiana", precio: 85 },
-        { id: "caf-sincronizadas", cat: "Cafetería - Comida y Postres", nombre: "Sincronizadas", precio: 55 },
-        { id: "caf-salchipulpos", cat: "Cafetería - Comida y Postres", nombre: "Salchipulpos", precio: 45 },
-        { id: "caf-papas", cat: "Cafetería - Comida y Postres", nombre: "Papas a la Francesa", precio: 50 },
-        { id: "caf-salchipapas", cat: "Cafetería - Comida y Postres", nombre: "Salchipapas", precio: 60 },
-        { id: "caf-crepa-dulce", cat: "Cafetería - Comida y Postres", nombre: "Crepa Dulce", precio: 65 },
-        { id: "caf-crepa-salada", cat: "Cafetería - Comida y Postres", nombre: "Crepa Salada", precio: 65 },
-        { id: "caf-marquesita", cat: "Cafetería - Comida y Postres", nombre: "Marquesitas", precio: 60 },
-        { id: "caf-hotcakes", cat: "Cafetería - Comida y Postres", nombre: "Hotcakes", precio: 60 },
-        { id: "caf-minidonas", cat: "Cafetería - Comida y Postres", nombre: "Mini Donas (8 pzs)", precio: 55 },
-        { id: "caf-churros", cat: "Cafetería - Comida y Postres", nombre: "Churros Rellenos", precio: 45 }
-    ];
-
-    window.sincronizarProductosBase = async () => {
-        for (const p of PRODUCTOS_LISTA) {
-            await setDoc(doc(db, "productos", p.id), {
-                nombre: p.nombre,
-                categoria: p.cat,
-                precio: p.precio,
-                activo: true
-            }, { merge: true });
-        }
-        alert("¡Productos sincronizados! Ya puedes cambiar precios y disponibilidad.");
-    };
-
-    onSnapshot(collection(db, "productos"), (snapshot) => {
-        const container = document.getElementById("adminProductsList");
-        if (snapshot.empty) {
-            container.innerHTML = `<p>Presiona el botón de arriba para cargar el catálogo editable.</p>`;
-            return;
-        }
-        const docsMap = {};
-        snapshot.docs.forEach(d => { docsMap[d.id] = d.data(); });
-
-        container.innerHTML = "";
-        let catActual = "";
-
-        PRODUCTOS_LISTA.forEach(base => {
-            const data = docsMap[base.id] || { nombre: base.nombre, precio: base.precio, activo: true };
-            if (base.cat !== catActual) {
-                catActual = base.cat;
-                const h = document.createElement("h3");
-                h.className = "cat-title";
-                h.textContent = catActual.toUpperCase();
-                container.appendChild(h);
-            }
-
-            const row = document.createElement("div");
-            row.className = "prod-row";
-            row.innerHTML = `
-                <div style="flex:1;"><strong>${base.nombre}</strong></div>
-                <div>$<input type="number" value="${data.precio}" onchange="cambiarPrecio('${base.id}', this.value)"></div>
-                <button class="switch-btn ${data.activo !== false ? 'on' : 'off'}" onclick="toggleProd('${base.id}', ${data.activo !== false})">
-                    ${data.activo !== false ? 'Disponible' : 'Apagado'}
+                <p class="food-desc">${item.desc}</p>
+                <button class="btn-customize" type="button">
+                    <i class="fa-solid fa-list-check"></i> Personalizar y Agregar
                 </button>
             `;
-            container.appendChild(row);
-        });
-    });
-
-    window.cambiarPrecio = async (id, val) => {
-        await setDoc(doc(db, "productos", id), { precio: Number(val) }, { merge: true });
-    };
-
-    window.toggleProd = async (id, actual) => {
-        await setDoc(doc(db, "productos", id), { activo: !actual }, { merge: true });
-    };
-
-    // ==========================================
-    // 4. HISTORIAL DE VENTAS POR FIN DE SEMANA
-    // ==========================================
-    const hoyStr = new Date().toISOString().split("T")[0];
-    document.getElementById("fechaInicio").value = hoyStr;
-    document.getElementById("fechaFin").value = hoyStr;
-
-    window.filtrarVentas = () => {
-        const ini = document.getElementById("fechaInicio").value;
-        const fin = document.getElementById("fechaFin").value;
-        const tbody = document.getElementById("tablaVentasBody");
-        tbody.innerHTML = "";
-
-        let totalDinero = 0;
-        let totalCount = 0;
-
-        todosLosPedidos.forEach(p => {
-            if (p.estado !== "entregado") return;
-            const f = p.fechaISO || hoyStr;
-            if (ini && f < ini) return;
-            if (fin && f > fin) return;
-
-            totalDinero += Number(p.total || 0);
-            totalCount++;
-
-            const detalle = (p.items || []).map(i => `${i.cantidad}x ${i.nombre}`).join(", ");
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td>${f} ${p.horaTexto || ""}</td>
-                <td>${p.tipo === "casa" ? "Para Recoger" : "Mesa " + p.mesa}</td>
-                <td>${p.cliente}</td>
-                <td>${detalle}</td>
-                <td><strong>$${p.total}</strong></td>
-            `;
-            tbody.appendChild(tr);
-        });
-
-        document.getElementById("totalVentasRango").textContent = `$${totalDinero}`;
-        document.getElementById("totalPedidosRango").textContent = totalCount;
-    };
-
-    window.reiniciarCorteFinDeSemana = async () => {
-        const ini = document.getElementById("fechaInicio").value;
-        const fin = document.getElementById("fechaFin").value;
-        const total = document.getElementById("totalVentasRango").textContent;
-        const pedidos = document.getElementById("totalPedidosRango").textContent;
-
-        if (!confirm(`¿Deseas archivar el corte del ${ini} al ${fin} (${total}) y limpiar los pedidos entregados de la vista?`)) return;
-
-        await addDoc(collection(db, "cortes_archivados"), {
-            desde: ini,
-            hasta: fin,
-            totalVendido: total,
-            cantidadPedidos: pedidos,
-            fechaCierre: new Date().toLocaleString("es-MX")
-        });
-
-        for (const p of todosLosPedidos) {
-            if (p.estado === "entregado" && (!ini || p.fechaISO >= ini) && (!fin || p.fechaISO <= fin)) {
-                await updateDoc(doc(db, "pedidos", p.id), { estado: "archivado" });
-            }
+            card.querySelector(".btn-customize").onclick = () => abrirPersonalizacion(item);
+            contenedor.appendChild(card);
         }
-        alert("¡Corte de fin de semana guardado en el historial!");
-    };
+    });
+}
 
-    onSnapshot(query(collection(db, "cortes_archivados"), orderBy("fechaCierre", "desc")), (snap) => {
-        const div = document.getElementById("cortesArchivadosList");
-        div.innerHTML = "";
-        snap.forEach(d => {
-            const c = d.data();
-            div.innerHTML += `
-                <div style="background:#FFFDF9; border:2px solid var(--wood-dark); border-radius:10px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
-                    <div><strong>Del ${c.desde} al ${c.hasta}</strong> (${c.cantidadPedidos} pedidos)</div>
-                    <strong style="color:var(--festive-green); font-size:1.2rem;">${c.totalVendido}</strong>
-                </div>
+// ==========================================
+// MODAL DE PERSONALIZACIÓN Y EXTRAS (+$5 / +$10)
+// ==========================================
+let productoActual = null;
+let cantidadActual = 1;
+
+window.abrirPersonalizacion = (item) => {
+    productoActual = item;
+    cantidadActual = 1;
+
+    document.getElementById("modalItemTitle").textContent = item.nombre;
+    document.getElementById("modalItemPrice").textContent = `Base: $${item.precio}`;
+    document.getElementById("modalItemDesc").textContent = item.desc;
+    document.getElementById("itemNotes").value = "";
+    document.getElementById("modalQty").textContent = "1";
+
+    const container = document.getElementById("modalOptionsContainer");
+    container.innerHTML = "";
+
+    (item.grupos || []).forEach((grupo, gIdx) => {
+        const groupDiv = document.createElement("div");
+        groupDiv.style.marginBottom = "14px";
+        groupDiv.innerHTML = `<p class="options-title">${grupo.titulo}:</p>`;
+
+        const grid = document.createElement("div");
+        grid.className = "checkbox-grid";
+
+        grupo.items.forEach((op) => {
+            const inputType = grupo.tipo === "radio" ? "radio" : "checkbox";
+            const label = document.createElement("label");
+            label.className = "checkbox-pill";
+            label.innerHTML = `
+                <input type="${inputType}" value="${op}" name="grupo_${gIdx}" data-tipo="${grupo.tipo}">
+                <span>${op}</span>
             `;
+            const inp = label.querySelector("input");
+            inp.addEventListener("change", () => {
+                if (inputType === "radio") {
+                    grid.querySelectorAll(".checkbox-pill").forEach(p => p.classList.remove("selected"));
+                }
+                label.classList.toggle("selected", inp.checked);
+                recalcularPrecioModal();
+            });
+            grid.appendChild(label);
         });
+
+        groupDiv.appendChild(grid);
+        container.appendChild(groupDiv);
     });
 
-    renderMesasControl();
-</script>
-</body>
-</html>
+    recalcularPrecioModal();
+    document.getElementById("customModal").classList.remove("hidden");
+};
+
+function calcularCostoUnitarioActual() {
+    let precio = productoActual.precio;
+    const toppingsMarcados = document.querySelectorAll('#modalOptionsContainer input[data-tipo="topping_extra"]:checked').length;
+    if (toppingsMarcados > 1) precio += (toppingsMarcados - 1) * 5;
+    const heladoMarcado = document.querySelectorAll('#modalOptionsContainer input[data-tipo="helado_extra"]:checked').length;
+    if (heladoMarcado > 0) precio += heladoMarcado * 10;
+    return precio;
+}
+
+function recalcularPrecioModal() {
+    const unitario = calcularCostoUnitarioActual();
+    document.getElementById("modalSubtotal").textContent = `$${unitario * cantidadActual}`;
+}
+
+window.cambiarCantidad = (delta) => {
+    cantidadActual = Math.max(1, cantidadActual + delta);
+    document.getElementById("modalQty").textContent = cantidadActual;
+    recalcularPrecioModal();
+};
+
+window.confirmarAgregarCarrito = () => {
+    const seleccionados = Array.from(document.querySelectorAll("#modalOptionsContainer input:checked")).map(el => el.value);
+    const nota = document.getElementById("itemNotes").value.trim();
+    const unitario = calcularCostoUnitarioActual();
+
+    carrito.push({
+        nombre: productoActual.nombre,
+        precioUnitario: unitario,
+        cantidad: cantidadActual,
+        ingredientes: seleccionados,
+        nota: nota,
+        subtotal: unitario * cantidadActual
+    });
+
+    guardarCarritoLocal();
+    actualizarBarraCarrito();
+    cerrarModal("customModal");
+};
+
+function actualizarBarraCarrito() {
+    const btn = document.getElementById("floatingCartBtn");
+    if (!btn) return;
+    const totalItems = carrito.reduce((acc, el) => acc + el.cantidad, 0);
+    const totalDinero = carrito.reduce((acc, el) => acc + el.subtotal, 0);
+
+    if (totalItems === 0) {
+        btn.classList.add("hidden");
+    } else {
+        btn.classList.remove("hidden");
+        document.getElementById("cartCount").textContent = totalItems;
+        document.getElementById("cartTotal").textContent = `$${totalDinero}`;
+    }
+}
+
+window.abrirCarrito = () => {
+    const list = document.getElementById("cartItemsList");
+    list.innerHTML = "";
+    let total = 0;
+
+    carrito.forEach((item, index) => {
+        total += item.subtotal;
+        const div = document.createElement("div");
+        div.className = "cart-item-row";
+        div.innerHTML = `
+            <div class="cart-item-info">
+                <strong>${item.cantidad}x ${item.nombre}</strong>
+                ${item.ingredientes.length ? `<div class="cart-ing">• ${item.ingredientes.join(", ")}</div>` : ""}
+                ${item.nota ? `<div class="cart-note">"${item.nota}"</div>` : ""}
+            </div>
+            <div class="cart-item-right">
+                <span>$${item.subtotal}</span>
+                <button type="button" class="btn-del-item" onclick="eliminarDelCarrito(${index})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+
+    document.getElementById("finalTotal").textContent = `$${total}`;
+    verificarEstadoMesaSeleccionada();
+    document.getElementById("cartModal").classList.remove("hidden");
+};
+
+window.eliminarDelCarrito = (idx) => {
+    carrito.splice(idx, 1);
+    guardarCarritoLocal();
+    actualizarBarraCarrito();
+    if (carrito.length === 0) cerrarModal("cartModal");
+    else abrirCarrito();
+};
+
+window.cerrarModal = (id) => document.getElementById(id).classList.add("hidden");
+
+// ==========================================
+// ENVIAR PEDIDO A FIREBASE
+// ==========================================
+window.enviarPedidoFirebase = async () => {
+    if (carrito.length === 0) return;
+
+    const cliente = document.getElementById("clienteNombre").value.trim();
+    const telefono = document.getElementById("clienteTelefono").value.trim();
+
+    if (!cliente) {
+        alert("Por favor escribe tu nombre para identificar tu pedido.");
+        return;
+    }
+
+    if (modoPedido === "casa" && telefono.length < 10) {
+        alert("Por favor escribe tu número de teléfono a 10 dígitos para llamarte cuando esté listo.");
+        return;
+    }
+
+    const total = carrito.reduce((acc, el) => acc + el.subtotal, 0);
+    const btn = document.getElementById("btnEnviarOrden");
+
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Enviando...`;
+
+    const hoy = new Date();
+    const fechaISO = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+
+    try {
+        await addDoc(collection(db, "pedidos"), {
+            tipo: modoPedido,
+            mesa: modoPedido === "mesa" ? mesaUrl : "Para Recoger",
+            cliente: cliente,
+            telefono: modoPedido === "casa" ? telefono : "",
+            items: carrito,
+            total: total,
+            estado: "pendiente",
+            archivado: false,
+            fechaISO: fechaISO,
+            timestamp: Date.now(),
+            horaTexto: hoy.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })
+        });
+
+        const msg = modoPedido === "casa"
+            ? `Tu pedido para recoger está en preparación. Tiempo estimado: 15 minutos. Te llamaremos al ${telefono} en cuanto quede listo.`
+            : `Tu orden de la Mesa ${mesaUrl} ya llegó a la barra. En un momento te la llevamos.`;
+
+        carrito = [];
+        guardarCarritoLocal();
+        actualizarBarraCarrito();
+        cerrarModal("cartModal");
+        document.getElementById("successMsgText").textContent = msg;
+        document.getElementById("successModal").classList.remove("hidden");
+    } catch (error) {
+        console.error(error);
+        alert("Hubo un error de conexión al enviar el pedido. Intenta de nuevo.");
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-bell-concierge"></i> Mandar Pedido a Barra`;
+    }
+};
+
+seleccionarModo(modoPedido);
+actualizarBarraCarrito();
+renderMenu();

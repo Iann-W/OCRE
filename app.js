@@ -114,14 +114,13 @@ function guardarCarritoLocal() {
 // ==========================================
 const params = new URLSearchParams(window.location.search);
 const mesaRaw = params.get("mesa");
-const mesaUrl = mesaRaw ? mesaRaw.replace(/\D/g, "") : null; // Limpia cualquier texto extra y deja solo el número
+const mesaUrl = mesaRaw ? mesaRaw.replace(/\D/g, "") : null;
 
 // Si trae ?mesa= en la URL, es tarjeta NFC -> modo "mesa". Si NO trae, es link normal -> modo "casa".
 let modoPedido = mesaUrl ? "mesa" : "casa";
 
 const selectMesa = document.getElementById("selectMesa");
 if (selectMesa && mesaUrl) {
-    // Si el número de mesa no existe en el <select>, lo crea automáticamente para que nunca salga vacío
     if (!Array.from(selectMesa.options).some(opt => opt.value === mesaUrl)) {
         const opt = document.createElement("option");
         opt.value = mesaUrl;
@@ -129,7 +128,7 @@ if (selectMesa && mesaUrl) {
         selectMesa.appendChild(opt);
     }
     selectMesa.value = mesaUrl;
-    selectMesa.disabled = true; // Bloquea el selector para que no cambien de mesa
+    selectMesa.disabled = true;
 }
 
 // Propaga ?mesa=X a los botones de Cafetería / Tacos / Carnitas si venían de NFC
@@ -146,7 +145,6 @@ document.querySelectorAll("a.page-switch").forEach(link => {
 window.seleccionarModo = (modo) => {
     modoPedido = modo;
 
-    // Ocultar los botones de cambio manual para que mande 100% el link NFC o el link normal
     const pills = document.querySelector(".mode-pills");
     const delToggle = document.querySelector(".delivery-toggle");
     if (pills) pills.style.display = "none";
@@ -416,59 +414,6 @@ window.eliminarDelCarrito = (idx) => {
 
 window.cerrarModal = (id) => document.getElementById(id).classList.add("hidden");
 
-
-// ==========================================
-// GEOCERCA: VALIDAR QUE EL CLIENTE ESTÉ EN LA CAFETERÍA
-// ==========================================
-const CAFE_LAT = 18.74051; 
-const CAFE_LNG = -99.42792; // Con signo negativo porque es longitud Oeste (México)
-const RADIO_MAXIMO_METROS = 50; // Margen seguro para interiores
-
-function calcularDistanciaMetros(lat1, lon1, lat2, lon2) {
-    const R = 6371e3; // Radio de la Tierra en metros
-    const rad = Math.PI / 180;
-    const dLat = (lat2 - lat1) * rad;
-    const dLon = (lon2 - lon1) * rad;
-    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-              Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
-              Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return R * c;
-}
-
-function verificarUbicacionEnLocal() {
-    return new Promise((resolve, reject) => {
-        if (!navigator.geolocation) {
-            reject("Tu navegador no soporta ubicación. Pide apoyo en barra.");
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(
-            (pos) => {
-                const distancia = calcularDistanciaMetros(
-                    pos.coords.latitude,
-                    pos.coords.longitude,
-                    CAFE_LAT,
-                    CAFE_LNG
-                );
-                if (distancia <= RADIO_MAXIMO_METROS) {
-                    resolve(true);
-                } else {
-                    reject(`Estás a ${Math.round(distancia)} metros del local. Para pedir desde mesa debes estar dentro de Ocre Café.`);
-                }
-            },
-            (err) => {
-                if (err.code === 1) {
-                    reject("Permiso denegado: en iPhone ve a Ajustes > Privacidad y seguridad > Localización > Sitios web de Safari y elige 'Al usar la app'.");
-                } else {
-                    reject("No se pudo obtener tu señal GPS dentro del local. Acércate un poco a la entrada o conecta el Wi-Fi e intenta de nuevo.");
-                }
-            },
-            { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
-        );
-    });
-}
-
-
 // ==========================================
 // ENVIAR PEDIDO A FIREBASE
 // ==========================================
@@ -490,19 +435,6 @@ window.enviarPedidoFirebase = async () => {
 
     const total = carrito.reduce((acc, el) => acc + el.subtotal, 0);
     const btn = document.getElementById("btnEnviarOrden");
-
-    if (modoPedido === "mesa") {
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-location-dot fa-bounce"></i> Verificando mesa...`;
-        try {
-            await verificarUbicacionEnLocal();
-        } catch (mensajeUbicacion) {
-            alert(mensajeUbicacion);
-            btn.disabled = false;
-            btn.innerHTML = `<i class="fa-solid fa-bell-concierge"></i> Mandar Pedido a Barra`;
-            return;
-        }
-    }
 
     btn.disabled = true;
     btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Enviando...`;
